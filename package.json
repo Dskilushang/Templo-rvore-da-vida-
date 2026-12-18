@@ -1,0 +1,14 @@
+{
+  "name": "templo-arvore-da-vida",
+  "version": "1.0.0",
+  "description": "Site vitrine et espace d'administration du Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.), Igreja Kimbanguista, Calemba 2, Luanda, Angola.",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve . -l 4173",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
