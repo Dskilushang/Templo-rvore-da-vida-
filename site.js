@@ -10,15 +10,19 @@
   function initialLang() {
     var saved = getSavedLang();
     if (saved) return saved;
-    return cfg.defaultLanguage || 'pt';
+    var def = cfg.defaultLanguage || 'pt';
+    var langs = (church && church.languages) || [];
+    if (langs.length && langs.indexOf(def) === -1) return langs[0];
+    return def;
   }
 
   function applyStaticTranslations() {
     currentLang = currentLang || initialLang();
-    document.documentElement.lang = currentLang === 'fr' ? 'fr' : 'pt';
-    document.title = currentLang === 'fr'
-      ? 'Templo Árvore da Vida — Église kimbanguiste à Calemba 2, Luanda'
-      : 'Templo Árvore da Vida — Igreja Kimbanguista em Calemba 2, Luanda';
+    document.documentElement.lang = currentLang;
+    document.title = t('meta.description').split(' — ')[0] + ' — ' +
+      (currentLang === 'pt' ? 'Igreja Kimbanguista em Calemba 2, Luanda'
+        : currentLang === 'fr' ? 'Église kimbanguiste à Calemba 2, Luanda'
+        : 'Calemba 2, Luanda');
 
     Utils.$$('[data-i18n]').forEach(function (el) {
       var value = t(el.getAttribute('data-i18n'));
@@ -37,6 +41,7 @@
     renderContactInfo();
     renderAbout();
     renderGallery();
+    renderDonations();
   }
 
   function refreshContent() {
@@ -44,6 +49,31 @@
     renderActivities();
     renderAnnouncements();
     renderDepartments();
+  }
+
+  /* ---------- Dons ---------- */
+  function renderDonations() {
+    var mount = Utils.$('#donations-list');
+    if (!mount) return;
+    var cfgDon = cfg.donations || {};
+    var methods = Array.isArray(cfgDon.methods) ? cfgDon.methods : [];
+    var section = Utils.$('#donations');
+    if (cfgDon.enabled === false) {
+      if (section) section.hidden = true;
+      return;
+    }
+    if (section) section.hidden = false;
+    if (!methods.length) {
+      mount.innerHTML = '<p class="empty">' + esc(t('donations.empty')) + '</p>';
+      return;
+    }
+    mount.innerHTML = methods.map(function (m) {
+      return '<article class="donation-card card card-soft">' +
+        '<h3>' + esc(Utils.safe(m.label)) + '</h3>' +
+        '<p class="donation-value">' + esc(Utils.safe(m.value)) + '</p>' +
+        (m.note ? '<p class="donation-note">' + esc(m.note) + '</p>' : '') +
+        '</article>';
+    }).join('');
   }
 
   /* ---------- Coordonnées ---------- */
@@ -183,6 +213,8 @@
       }
 
       var endpoint = (cfg.contactForm && cfg.contactForm.endpoint) || '';
+      var formLang = form.querySelector('[name="lang"]');
+      if (formLang) formLang.value = currentLang;
       if (!endpoint) {
         Utils.showMessage(messageEl, t('contact.error'), 'error');
         return;
@@ -254,12 +286,7 @@
     renderActivities();
     renderAnnouncements();
     renderDepartments();
-  };
-  window.refreshContent = function () {
-    applyStaticTranslations();
-    renderActivities();
-    renderAnnouncements();
-    renderDepartments();
+    renderDonations();
   };
 
   document.addEventListener('DOMContentLoaded', function () {

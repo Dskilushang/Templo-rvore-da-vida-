@@ -192,6 +192,16 @@ h1, h2, h3, h4, .brand-text, .footer-brand {
   text-decoration: none;
   color: #fff;
 }
+.brand-stack { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-sigle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin-top: 2px;
+}
+.brand-center .brand-sigle, .brand-center .brand-text { justify-content: center; text-align: center; }
 .brand-text {
   font-family: var(--font-head);
   font-size: 21px;
@@ -810,3 +820,56 @@ a.ci-value:hover { color: var(--green-700); text-decoration: underline; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Dons */
+.section-donations { background: linear-gradient(180deg, var(--ivory) 0%, var(--gold-100) 100%); }
+.donations-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.donation-card h3 { font-size: 17px; margin-bottom: 8px; }
+.donation-value {
+  font-family: var(--font-head);
+  font-size: 19px;
+  color: var(--green-800);
+  word-break: break-word;
+}
+.donation-note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.donations-note { margin-top: 22px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 980px) { .donations-grid { grid-template-columns: 1fr; } }
+
+/* CRUD admin */
+.panel-head { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+.panel-dim { opacity: 0.72; }
+.crud-form { display: grid; gap: 14px; margin-bottom: 24px; }
+.crud-form .field { gap: 6px; }
+.crud-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+}
+.crud-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-ghost-dark { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); }
+.btn-ghost-dark:hover { background: var(--sand); }
+
+.crud-row { align-items: center; }
+.row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.btn-mini {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--green-800);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-mini:hover { background: var(--green-100); }
+.btn-mini-danger { color: var(--error); border-color: #f2c4bf; }
+.btn-mini-danger:hover { background: var(--error-bg); }
+
+.cell-nom, .cell-titre { font-weight: 500; }
+.cell-departement, .cell-heure { color: var(--muted); font-size: 13px; }

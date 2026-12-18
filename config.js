@@ -9,12 +9,16 @@
 window.APP_CONFIG = Object.assign(
   {
     siteName: 'Templo Árvore da Vida',
-    siteShortName: 'Árvore da Vida',
+    siteShortName: 'T.A.V.',
     siteUrl: 'https://templo-arvore-da-vida.vercel.app',
 
     church: {
       name: 'Templo Árvore da Vida',
-      fullName: 'Igreja Kimbanguista — Templo Árvore da Vida',
+      sigle: 'T.A.V.',
+      generation: 'Quarta Geração',
+      sigleFull: 'T.A.V. — Q.G.',
+      fullName: 'Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)',
+      confession: 'Igreja Kimbanguista',
       country: 'Angola',
       city: 'Luanda',
       municipality: 'Kilamba Kiaxi',
@@ -24,7 +28,20 @@ window.APP_CONFIG = Object.assign(
       phone: '+244 999 999 999', // TODO: remplacer par le numéro officiel
       email: 'contacto@temploarvoredavida.ao', // TODO: adresse officielle
       leader: 'Papa Simon Kimbangu Kiangani',
-      languages: ['pt', 'fr']
+      slogan: 'Bolingo · Mibéko · Misala',
+      // Langues proposées dans le sélecteur. Le portugais est la langue par défaut.
+      languages: ['pt', 'fr', 'kg', 'ln']
+    },
+
+    // Ofertas e dons — informations à compléter par la communauté.
+    // Chaque méthode s'affiche dans la section « Dons » de la vitrine.
+    donations: {
+      enabled: true,
+      methods: [
+        { label: 'Transferência bancária (IBAN)', value: 'AO00 0000 0000 0000 0000 0', note: 'A confirmar' }, // TODO
+        { label: 'Multicaixa Express', value: '+244 999 999 999', note: 'A confirmar' }, // TODO
+        { label: 'Dinheiro / presencial', value: 'Nos cultos, em Calemba 2', note: '' }
+      ]
     },
 
     supabase: {

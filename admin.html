@@ -43,9 +43,11 @@
         <h1 class="login-title" data-i18n="admin.loginTitle">Área reservada</h1>
         <p class="login-subtitle" data-i18n="admin.loginSubtitle">Entre com as suas credenciais de administrador.</p>
 
-        <div class="lang-switch lang-switch-center" role="group" aria-label="Idioma / Langue">
-          <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT</button>
-          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        <div class="lang-switch lang-switch-center" role="group" aria-label="Idioma / Langue / Ndínga">
+          <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true" title="Português">PT</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+          <button type="button" class="lang-btn" data-lang="kg" aria-pressed="false" title="Kikongo">KG</button>
+          <button type="button" class="lang-btn" data-lang="ln" aria-pressed="false" title="Lingala">LN</button>
         </div>
 
         <form id="loginForm" class="login-form" novalidate>
@@ -78,12 +80,18 @@
               <path d="M24 9v30M24 20c-4-6-10-7-14-7 1 6 6 10 14 10M24 20c4-6 10-7 14-7-1 6-6 10-14 10M24 28c-3-4-8-5-11-5 1 4 5 7 11 7M24 28c3-4 8-5 11-5-1 4-5 7-11 7" stroke="#e3b448" stroke-width="2.4" stroke-linecap="round" fill="none"/>
             </svg>
           </span>
-          <span class="brand-text"><strong>Templo</strong> <em>Árvore</em> <span>da Vida</span></span>
+          <span class="brand-stack">
+            <span class="brand-text"><strong>Templo</strong> <em>Árvore</em> <span>da Vida</span></span>
+            <span class="brand-sigle" data-i18n="brand.sigle">T.A.V. — Q.G.</span>
+          </span>
         </a>
 
         <nav class="admin-nav" aria-label="Secções">
           <button type="button" class="admin-nav-item active" data-page="dashboard">
             <span aria-hidden="true">▦</span> <span data-i18n="nav.dashboard">Painel</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-page="activites">
+            <span aria-hidden="true">◷</span> <span data-i18n="nav.activities">Actividades</span>
           </button>
           <button type="button" class="admin-nav-item" data-page="membres">
             <span aria-hidden="true">☺</span> <span data-i18n="nav.members">Membros</span>
@@ -97,9 +105,11 @@
         </nav>
 
         <div class="admin-sidebar-foot">
-          <div class="lang-switch" role="group" aria-label="Idioma / Langue">
-            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT</button>
-            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          <div class="lang-switch" role="group" aria-label="Idioma / Langue / Ndínga">
+            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true" title="Português">PT</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+            <button type="button" class="lang-btn" data-lang="kg" aria-pressed="false" title="Kikongo">KG</button>
+            <button type="button" class="lang-btn" data-lang="ln" aria-pressed="false" title="Lingala">LN</button>
           </div>
           <a class="admin-side-link" href="index.html"><span aria-hidden="true">↗</span> <span data-i18n="admin.backToSite">Voltar ao site</span></a>
           <button type="button" class="admin-side-link" id="logout-btn"><span aria-hidden="true">⏻</span> <span data-i18n="nav.logout">Sair</span></button>

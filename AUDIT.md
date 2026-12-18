@@ -4,16 +4,20 @@
 
 ## 1. Vision du projet
 
-Site officiel de la communauté **Igreja Kimbanguista — Templo Árvore da Vida**, située à
-**Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda (Angola)**, sous la direction spirituelle du
-**Papa Simon Kimbangu Kiangani**.
+Site officiel de la communauté **Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)**,
+Igreja Kimbanguista, située à **Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda (Angola)**,
+sous la direction spirituelle du **Papa Simon Kimbangu Kiangani**.
+Lema : **Bolingo · Mibéko · Misala** (amour, commandements, œuvres).
 
-Deux volets, bilingues **portugais (principal) / français (secondaire)** :
+Quatre axes :
 
-1. **Vitrine publique** — identité, histoire, valeurs, horaires des cultes, annonces,
-   départements, galerie, contact.
-2. **Espace d'administration protégé** — membres, rapports, annonces et statistiques via
-   Supabase, avec authentification Supabase Auth.
+1. **Vitrine publique multilingue** — identité, histoire, valeurs, horaires des cultes,
+   annonces, départements, galerie, dons, contact. **Portugais par défaut** ; français,
+   kikongo et lingala en option.
+2. **Espace d'administration protégé (CRUD complet)** — membres, activités, rapports,
+   annonces et statistiques via Supabase, avec authentification Supabase Auth.
+3. **Dons et offrandes** — moyens de contribuer configurables (`config.js`).
+4. **Médias** — galerie évolutive, prête pour Supabase Storage.
 
 ## 2. Corrections apportées lors de la refonte
 
@@ -22,6 +26,11 @@ Deux volets, bilingues **portugais (principal) / français (secondaire)** :
 - Adresse réelle : **Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola**.
 - Suppression des mentions erronées (« Angola, Bolingo » : slogan kimbanguiste *Bolingo, Mibéko, Misala* — amour, commandements, œuvres — et non un lieu ; ajout du slogan dans les valeurs).
 - Nom du leader corrigé : **Papa Simon Kimbangu Kiangani**.
+- Sigle ajouté : **T.A.V. — Q.G.** (Templo Árvore da Vida — Quarta Geração).
+- Slogan kimbanguiste **Bolingo · Mibéko · Misala** intégré aux valeurs (jamais comme lieu).
+- Langues : **PT par défaut + FR / Kikongo / Lingala** en option.
+- Section **Dons** ajoutée (IBAN, Multicaixa, offrandes — à compléter).
+- Admin : **CRUD complet** (membres, activités, rapports, annonces) + magasin démo local persistant.
 - Contenus réécrits en portugais naturel (langue du public) et traduits en français.
 - SEO : `<title>`, meta description, Open Graph, `lang` dynamique, favicon SVG.
 - Bandeaux et messages d'état bilingues.
@@ -55,8 +64,10 @@ Deux volets, bilingues **portugais (principal) / français (secondaire)** :
 
 ## 3. Reste à faire
 
-- Remplacer le téléphone et l'email provisoires dans `config.js` par les valeurs officielles.
-- Exécuter `001_init.sql` dans Supabase et créer un compte admin (Authentication → Users).
-- Ajouter une vraie galerie photos (Supabase Storage) et les formulaires CRUD admin.
+- Faire valider les traductions kikongo et lingala par la communauté.
+- Remplacer téléphone, email, IBAN et numéro Multicaixa provisoires dans `config.js`.
+- Le projet Supabase `templo-arvore-da-vida` est **en pause (INACTIVE)** : le restaurer
+  depuis le tableau de bord Supabase, puis exécuter `001_init.sql` et créer un compte admin.
+- Ajouter une vraie galerie photos (Supabase Storage).
 - Ajouter des tests E2E (Playwright) et une CI GitHub Actions.
 - Choisir une licence.

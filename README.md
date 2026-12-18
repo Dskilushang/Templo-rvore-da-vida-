@@ -1,6 +1,8 @@
 # Templo Árvore da Vida
 
+**Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)**
 **Igreja Kimbanguista — Calemba 2, junto à PEP · Kilamba Kiaxi · Luanda · Angola**
+*Lema : Bolingo · Mibéko · Misala*
 
 Site officiel (vitrine publique) et espace d'administration du Templo Árvore da Vida,
 communauté de l'Église kimbanguiste en Angola, sous la direction spirituelle du
@@ -15,14 +17,19 @@ Site en ligne : <https://templo-arvore-da-vida.vercel.app> *(domaine recommandé
 Donner à la communauté une **identité numérique claire, digne et professionnelle**, et
 un outil de gestion simple au service de la vie de l'église :
 
-1. **Vitrine publique bilingue (portugais / français)** — présenter l'église, ses valeurs,
-   son histoire, ses horaires de cultes, ses départements, ses annonces et ses moyens de
-   contact, avec une expérience soignée sur mobile comme sur ordinateur.
-2. **Espace d'administration protégé** — gérer les membres, les départements, les activités,
-   les rapports et les annonces stockés dans Supabase, via une authentification Supabase Auth.
+1. **Vitrine publique multilingue** — présenter l'église, ses valeurs, son histoire, ses
+   horaires de cultes, ses départements, ses annonces, ses dons et ses moyens de contact,
+   avec une expérience soignée sur mobile comme sur ordinateur.
+2. **Espace d'administration protégé (CRUD complet)** — créer, modifier et supprimer les
+   membres, les activités, les rapports et les annonces stockés dans Supabase, via une
+   authentification Supabase Auth.
+3. **Dons et offrandes** — section dédiée présentant les moyens de contribuer (configurables
+   dans `config.js`).
+4. **Médias** — galerie évolutive (emplacements illustrés, prêts pour Supabase Storage).
 
-Le portugais est la langue principale (Angola) ; le français est la langue secondaire.
-Les deux versions sont équivalentes et commutables à tout moment.
+**Langues :** le **portugais** est la langue par défaut ; le **français**, le **kikongo** et le
+**lingala** sont proposés en option aux visiteurs et aux membres (sélecteur PT / FR / KG / LN).
+Les traductions kikongo et lingala sont des premières versions à valider par la communauté.
 
 ---
 
@@ -47,13 +54,13 @@ Les deux versions sont équivalentes et commutables à tout moment.
 ├── index.html              # Site vitrine public (bilingue)
 ├── admin.html              # Espace d'administration (login + dashboard)
 ├── style.css               # Feuille de styles unique (palette vert / or / ivoire)
-├── config.js               # Configuration centrale (église, Supabase, Formspree)
-├── i18n.js                 # Dictionnaire pt / fr + t() + setLanguage()
+├── config.js               # Configuration centrale (église, sigle, dons, Supabase, Formspree)
+├── i18n.js                 # Dictionnaire pt / fr / kikongo / lingala + t() + setLanguage()
 ├── utils.js                # escapeHtml(), dayLabel(), formatDate(), helpers DOM
 ├── data.js                 # Données de repli/démo (si Supabase indisponible)
-├── supabase-client.js      # Client Supabase + DataService (select/count, repli local)
+├── supabase-client.js      # Client Supabase + DataService (select/count/insert/update/remove, repli local)
 ├── site.js                 # Logique de la vitrine
-├── admin.js                # Logique de l'administration (auth, dashboard)
+├── admin.js                # Logique de l'administration (auth, dashboard, CRUD)
 ├── assets/
 │   ├── favicon.svg
 │   └── vendor/supabase-2.120.1.js
@@ -144,11 +151,13 @@ des données de départ.
 npm test
 ```
 
-- `tests/i18n.test.mjs` : résolution des clés pt/fr, changement de langue, échappement HTML,
-  traduction des jours.
-- `tests/content.test.mjs` : identité correcte (« Árvore », pas « rvore »), adresse
-  Calemba 2 / PEP, existence des fichiers référencés, ordre de chargement des scripts,
-  absence de mot de passe en dur.
+- `tests/i18n.test.mjs` : résolution des clés pt/fr/kg/ln, changement de langue, échappement
+  HTML, traduction des jours.
+- `tests/content.test.mjs` : identité correcte (« Árvore », pas « rvore »), sigle T.A.V. — Q.G.,
+  adresse Calemba 2 / PEP, 4 langues proposées, section Dons, existence des fichiers
+  référencés, ordre de chargement des scripts, absence de mot de passe en dur, nom du
+  leader « Papa Simon Kimbangu Kiangani », slogan Bolingo/Mibéko/Misala.
+- `tests/dataservice.test.mjs` : mode démo (sans Supabase), CRUD insert/update/remove, compteurs, tri.
 
 ---
 
@@ -176,12 +185,16 @@ npm test
 
 ## Feuille de route
 
-- [x] Identité corrigée (« Árvore »), adresse Calemba 2 / PEP, site bilingue pt/fr
+- [x] Identité corrigée (« Árvore »), sigle T.A.V. — Q.G., adresse Calemba 2 / PEP
+- [x] Langues : PT par défaut + FR / Kikongo / Lingala en option
 - [x] Vitrine publique responsive et accessible + espace admin protégé
+- [x] CRUD admin complet (membres, activités, rapports, annonces) avec mode démo persistant
+- [x] Section Dons et offrandes configurable
 - [x] Sécurité : Supabase Auth, RLS, échappement XSS, honeypot
 - [x] Tests unitaires et de fumée, script de vérification des liens
-- [ ] Remplacer les coordonnées provisoires (téléphone, email) par les valeurs officielles
-- [ ] Ajouter une vraie galerie photos (Supabase Storage) et des formulaires CRUD admin
+- [ ] Faire valider les traductions kikongo et lingala par la communauté
+- [ ] Remplacer les coordonnées provisoires (téléphone, email, IBAN, Multicaixa) par les valeurs officielles
+- [ ] Ajouter une vraie galerie photos (Supabase Storage)
 - [ ] Ajouter des tests E2E (Playwright) et une CI GitHub Actions
 - [ ] Ajouter une licence (MIT ou autre)
 

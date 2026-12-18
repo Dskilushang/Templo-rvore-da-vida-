@@ -1,7 +1,8 @@
-// i18n.js — dictionnaire bilingue portugais / français.
-// Le portugais est la langue principale (Angola), le français est la
-// langue secondaire. Toute chaîne affichée à l'utilisateur doit passer
-// par `t()` ou par une des entrées ci-dessous.
+// i18n.js — dictionnaire multilingue.
+// Langue principale : portugais (Angola). Langues optionnelles : français,
+// kikongo et lingala (traductions en cours de validation par la communauté).
+// Toute chaîne affichée à l'utilisateur passe par `t()` ou par une entrée ci-dessous.
+// Si une clé manque dans la langue active, le portugais sert de repli.
 
 const translations = {
   pt: {
@@ -13,7 +14,8 @@ const translations = {
       name: 'Templo',
       highlight: 'Árvore',
       suffix: 'da Vida',
-      tagline: 'Igreja Kimbanguista · Calemba 2, Luanda'
+      tagline: 'Igreja Kimbanguista · Calemba 2, Luanda',
+      sigle: 'T.A.V. — Q.G.'
     },
     nav: {
       home: 'Início',
@@ -22,6 +24,7 @@ const translations = {
       announcements: 'Anúncios',
       departments: 'Departamentos',
       gallery: 'Galeria',
+      donations: 'Dons',
       contact: 'Contacto',
       dashboard: 'Painel',
       members: 'Membros',
@@ -31,6 +34,7 @@ const translations = {
       admin: 'Área reservada',
       memberArea: 'Área do membro'
     },
+    langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     hero: {
       badge: 'Igreja Kimbanguista em Angola',
       title: 'Um lugar de fé, partilha e crescimento espiritual',
@@ -55,11 +59,12 @@ const translations = {
       ],
       identityTitle: 'A nossa identidade',
       identity: [
+        { label: 'Nome', value: 'Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)' },
         { label: 'Confissão', value: 'Igreja Kimbanguista' },
         { label: 'Direcção espiritual', value: 'Papa Simon Kimbangu Kiangani' },
         { label: 'Localização', value: 'Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda' },
         { label: 'País', value: 'Angola' },
-        { label: 'Línguas', value: 'Português e Francês' }
+        { label: 'Lema', value: 'Bolingo · Mibéko · Misala' }
       ]
     },
     activities: {
@@ -67,17 +72,8 @@ const translations = {
       subtitle: 'Encontros regulares da nossa comunidade.',
       empty: 'Nenhuma actividade publicada de momento.',
       days: {
-        MON: 'Segunda',
-        TUE: 'Terça',
-        WED: 'Quarta',
-        THU: 'Quinta',
-        FRI: 'Sexta',
-        SAT: 'Sábado',
-        SUN: 'Domingo',
-        MER: 'Quarta',
-        JEU: 'Quinta',
-        VEN: 'Sexta',
-        DIM: 'Domingo'
+        MON: 'Segunda', TUE: 'Terça', WED: 'Quarta', THU: 'Quinta', FRI: 'Sexta', SAT: 'Sábado', SUN: 'Domingo',
+        MER: 'Quarta', JEU: 'Quinta', VEN: 'Sexta', DIM: 'Domingo'
       }
     },
     announcements: {
@@ -99,6 +95,13 @@ const translations = {
         { title: 'Retiro espiritual', text: 'Fim de semana de oração e meditação.' },
         { title: 'Conferência bíblica', text: 'Ensino sobre as profecias.' }
       ]
+    },
+    donations: {
+      title: 'Dons e ofertas',
+      subtitle: 'A sua contribuição sustenta as obras da comunidade e a acção social.',
+      methodsTitle: 'Formas de contribuir',
+      note: 'Para ofertas em dinheiro, dirija-se à secretaria nos dias de culto.',
+      empty: 'As formas de contribuição serão publicadas em breve.'
     },
     contact: {
       title: 'Contacto',
@@ -140,12 +143,20 @@ const translations = {
       membersTitle: 'Membros',
       reportsTitle: 'Relatórios',
       announcementsTitle: 'Anúncios',
+      newLabel: 'Adicionar',
+      editLabel: 'Editar',
+      deleteLabel: 'Eliminar',
+      saveLabel: 'Guardar',
+      cancelLabel: 'Cancelar',
+      confirmDelete: 'Eliminar este registo?',
+      saved: 'Registo guardado.',
+      deleted: 'Registo eliminado.',
       loading: 'A carregar…',
       empty: 'Sem dados.',
       notConfigured: 'Supabase não está configurado.',
       error: 'Erro ao carregar os dados. Tente novamente.',
       logoutConfirm: 'Deseja terminar sessão?',
-      demoMode: 'Modo demonstração — dados locais, sem ligação ao Supabase.',
+      demoMode: 'Modo demonstração — dados locais, sem ligação ao Supabase. As alterações não são guardadas.',
       accessDenied: 'É necessário iniciar sessão para aceder a esta área.'
     }
   },
@@ -159,7 +170,8 @@ const translations = {
       name: 'Templo',
       highlight: 'Árvore',
       suffix: 'de la Vie',
-      tagline: 'Église kimbanguiste · Calemba 2, Luanda'
+      tagline: 'Église kimbanguiste · Calemba 2, Luanda',
+      sigle: 'T.A.V. — Q.G.'
     },
     nav: {
       home: 'Accueil',
@@ -168,6 +180,7 @@ const translations = {
       announcements: 'Annonces',
       departments: 'Départements',
       gallery: 'Galerie',
+      donations: 'Dons',
       contact: 'Contact',
       dashboard: 'Tableau de bord',
       members: 'Membres',
@@ -177,6 +190,7 @@ const translations = {
       admin: 'Espace réservé',
       memberArea: 'Espace membre'
     },
+    langNames: { pt: 'Portugais', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     hero: {
       badge: 'Église kimbanguiste en Angola',
       title: 'Un lieu de foi, de partage et de croissance spirituelle',
@@ -201,11 +215,12 @@ const translations = {
       ],
       identityTitle: 'Notre identité',
       identity: [
+        { label: 'Nom', value: 'Templo Árvore da Vida — Quatrième Génération (T.A.V. — Q.G.)' },
         { label: 'Confession', value: 'Église kimbanguiste' },
         { label: 'Direction spirituelle', value: 'Papa Simon Kimbangu Kiangani' },
         { label: 'Localisation', value: 'Calemba 2, près de la PEP — Kilamba Kiaxi, Luanda' },
         { label: 'Pays', value: 'Angola' },
-        { label: 'Langues', value: 'Portugais et français' }
+        { label: 'Devise', value: 'Bolingo · Mibéko · Misala' }
       ]
     },
     activities: {
@@ -213,17 +228,8 @@ const translations = {
       subtitle: 'Les rencontres régulières de notre communauté.',
       empty: 'Aucune activité publiée pour le moment.',
       days: {
-        MON: 'Lundi',
-        TUE: 'Mardi',
-        WED: 'Mercredi',
-        THU: 'Jeudi',
-        FRI: 'Vendredi',
-        SAT: 'Samedi',
-        SUN: 'Dimanche',
-        MER: 'Mercredi',
-        JEU: 'Jeudi',
-        VEN: 'Vendredi',
-        DIM: 'Dimanche'
+        MON: 'Lundi', TUE: 'Mardi', WED: 'Mercredi', THU: 'Jeudi', FRI: 'Vendredi', SAT: 'Samedi', SUN: 'Dimanche',
+        MER: 'Mercredi', JEU: 'Jeudi', VEN: 'Vendredi', DIM: 'Dimanche'
       }
     },
     announcements: {
@@ -245,6 +251,13 @@ const translations = {
         { title: 'Retraite spirituelle', text: 'Week-end de prière et de méditation.' },
         { title: 'Conférence biblique', text: 'Enseignement sur les prophéties.' }
       ]
+    },
+    donations: {
+      title: 'Dons et offrandes',
+      subtitle: 'Votre contribution soutient les œuvres de la communauté et l\'action sociale.',
+      methodsTitle: 'Moyens de contribuer',
+      note: 'Pour les offrandes en espèces, adressez-vous au secrétariat les jours de culte.',
+      empty: 'Les modalités de contribution seront publiées prochainement.'
     },
     contact: {
       title: 'Contact',
@@ -286,17 +299,344 @@ const translations = {
       membersTitle: 'Membres',
       reportsTitle: 'Rapports',
       announcementsTitle: 'Annonces',
+      newLabel: 'Ajouter',
+      editLabel: 'Modifier',
+      deleteLabel: 'Supprimer',
+      saveLabel: 'Enregistrer',
+      cancelLabel: 'Annuler',
+      confirmDelete: 'Supprimer cet enregistrement ?',
+      saved: 'Enregistré.',
+      deleted: 'Supprimé.',
       loading: 'Chargement…',
       empty: 'Aucune donnée.',
       notConfigured: 'Supabase n\'est pas configuré.',
       error: 'Erreur lors du chargement des données. Veuillez réessayer.',
       logoutConfirm: 'Voulez-vous vraiment vous déconnecter ?',
-      demoMode: 'Mode démonstration — données locales, sans connexion à Supabase.',
+      demoMode: 'Mode démonstration — données locales, sans connexion à Supabase. Les modifications ne sont pas enregistrées.',
       accessDenied: 'Vous devez vous connecter pour accéder à cet espace.'
+    }
+  },
+
+  // ------------------------------------------------------------
+  // Kikongo (langue optionnelle — à valider par la communauté)
+  // ------------------------------------------------------------
+  kg: {
+    meta: {
+      description:
+        'Templo Árvore da Vida — Nzo ya Nzambi Kimbanguiste, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda, Angola.'
+    },
+    brand: {
+      name: 'Templo',
+      highlight: 'Árvore',
+      suffix: 'da Vida',
+      tagline: 'Nzo ya Nzambi · Calemba 2, Luanda',
+      sigle: 'T.A.V. — Q.G.'
+    },
+    nav: {
+      home: 'Kutanga',
+      about: 'Mambu ma beto',
+      activities: 'Misala',
+      announcements: 'Nsangu',
+      departments: 'Bibundu',
+      gallery: 'Bifwanisu',
+      donations: 'Makabu',
+      contact: 'Kusolusana',
+      dashboard: 'Kizandu kia kiyangili',
+      members: 'Bantu ba nzo ya Nzambi',
+      reports: 'Mikanda',
+      settings: 'Bibongisilu',
+      logout: 'Basika',
+      admin: 'Kizandu kia bakani',
+      memberArea: 'Kizandu kia bantu'
+    },
+    langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    hero: {
+      badge: 'Nzo ya Nzambi Kimbanguiste — Angola',
+      title: 'Kisika kia lukwikilu, kia kukabana mpi kia kulunda moyo',
+      subtitle:
+        'Mbote! Wiza mbote na Templo Árvore da Vida, ku Calemba 2, pene na PEP — nzo ya Nzambi kia bantu ya moyo, ke kwenda na lutwadisu lua Papa Simon Kimbangu Kiangani.',
+      ctaPrimary: 'Zaba nzo ya Nzambi',
+      ctaSecondary: 'Tala misala',
+      locationLabel: 'Kwisina beto'
+    },
+    about: {
+      title: 'Mambu ma beto',
+      lead:
+        'Templo Árvore da Vida ke nzo ya Nzambi Kimbanguiste na Angola, ke vukana ku Calemba 2, pene na PEP, mu Kilamba Kiaxi, Luanda.',
+      historyTitle: 'Mambu ma ntama',
+      history:
+        'Nzo ya Nzambi Kimbanguiste kubutukidi mu kisalu kia profeta Simão Kimbangu, ku Nkamba, mpi kele na Angola bamvula mingi. Templo Árvore da Vida ke nzo ya Nzambi mosi ya bantu ke zingila lukwikilu lua mu Luanda, mu kimvuka kia Nzo ya Nzambi mpi na lutwadisu lua Papa Simon Kimbangu Kiangani.',
+      valuesTitle: 'Mpila zeto',
+      values: [
+        { title: 'Bolingo — Zola', text: 'Kubaka bantu yonso na zola mpi na mbotama ya Evanzelo.' },
+        { title: 'Mibéko — Bikomandama', text: 'Kutambula kumosi mu kukwikila bikomandama bia Nzambi.' },
+        { title: 'Misala — Bisalu', text: 'Kusadisa bantu ya nzo ya Nzambi na bisalu bia kieleka mpi bia lusakumunu.' }
+      ],
+      identityTitle: 'Kizina kieto',
+      identity: [
+        { label: 'Nkumbu', value: 'Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)' },
+        { label: 'Lukwikilu', value: 'Nzo ya Nzambi Kimbanguiste' },
+        { label: 'Lutwadisu lua moyo', value: 'Papa Simon Kimbangu Kiangani' },
+        { label: 'Kisika', value: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda' },
+        { label: 'Nsi', value: 'Angola' },
+        { label: 'Lema', value: 'Bolingo · Mibéko · Misala' }
+      ]
+    },
+    activities: {
+      title: 'Misala mpi bangonga',
+      subtitle: 'Makita ma nzo ya Nzambi ya mvu na mvu.',
+      empty: 'Ata kisalu kimo kimona ve.',
+      days: {
+        MON: 'Kia ntete', TUE: 'Kia zole', WED: 'Kia tatu', THU: 'Kia ya', FRI: 'Kia tanu', SAT: 'Kia sambanu', SUN: 'Kia lumingu',
+        MER: 'Kia tatu', JEU: 'Kia ya', VEN: 'Kia tanu', DIM: 'Kia lumingu'
+      }
+    },
+    announcements: {
+      title: 'Nsangu',
+      subtitle: 'Nsangu ya mpa ya nzo ya Nzambi.',
+      empty: 'Ata nsangu kimo kimona ve.'
+    },
+    departments: {
+      title: 'Bibundu',
+      subtitle: 'Mabundu ke twadisa kisalu kia nzo ya Nzambi.',
+      empty: 'Ata kibundu kimo kisonama ve.'
+    },
+    gallery: {
+      title: 'Bifwanisu',
+      subtitle: 'Bantu mpi bisalu bia nzo ya Nzambi.',
+      items: [
+        { title: 'Kisalu kia nkunga', text: 'Kusakumuka na nkunga mpi na beto.' },
+        { title: 'Kusadisa bantu', text: 'Kukabula madia kua bantu ya mpasi.' },
+        { title: 'Kupema mu moyo', text: 'Mvula mosi ya sambu mpi ya kuyindula.' },
+        { title: 'Nsono ya Biblia', text: 'Kulonga mambu ma ntela.' }
+      ]
+    },
+    donations: {
+      title: 'Makabu mpi makutu',
+      subtitle: 'Makutu aku ke sadisa bisalu bia nzo ya Nzambi.',
+      methodsTitle: 'Mpila za kukaba',
+      note: 'Mu makabu ma mbongo, kwenda kua sekretere mu maboko ma nkunga.',
+      empty: 'Mpila za kukaba zi ta monikana na ntama.'
+    },
+    contact: {
+      title: 'Kusolusana',
+      subtitle: 'Solusana na beto to kwiza kutala beto ku Calemba 2.',
+      nom: 'Nkumbu aku',
+      email: 'Email aku',
+      message: 'Nsangu aku',
+      send: 'Tinda nsangu',
+      sending: 'Ke tinda…',
+      address: 'Kisika',
+      phone: 'Telefone',
+      emailLabel: 'Email',
+      success: 'Nsangu aku yantikisi kutumwa mbote. Tokusolula na nge na ntama.',
+      error: 'Kuvanga mbi mu kutuma. Mekula mbala mosi.'
+    },
+    footer: {
+      rights: 'Baluve yonso ya kukinga.',
+      madeWith: 'Nzo ya Nzambi ya moyo, mu kisalu kia Calemba 2.'
+    },
+    admin: {
+      loginTitle: 'Kizandu kia bakani',
+      loginSubtitle: 'Kota na nkumbu mpi mfindu aku.',
+      email: 'Email',
+      password: 'Mfindu kia nkutu',
+      login: 'Kota',
+      loggingIn: 'Ke kota…',
+      invalid: 'Mfindu kele mbote ve. Mekula mbala mosi.',
+      backToSite: 'Vutuka ku site',
+      dashboardTitle: 'Kizandu kia kiyangili',
+      welcome: 'Mbote',
+      stats: {
+        members: 'Bantu yonso',
+        activities: 'Misala ya mvula yayi',
+        reports: 'Mikanda ke kingila',
+        announcements: 'Nsangu ya kusoluka'
+      },
+      nextActivities: 'Misala ya ke kwiza',
+      recentReports: 'Mikanda ya mpa',
+      membersTitle: 'Bantu ba nzo ya Nzambi',
+      reportsTitle: 'Mikanda',
+      announcementsTitle: 'Nsangu',
+      newLabel: 'Kubaka',
+      editLabel: 'Kubongisa',
+      deleteLabel: 'Kufwisa',
+      saveLabel: 'Kubika',
+      cancelLabel: 'Kuyeka',
+      confirmDelete: 'Kufwisa mambu yayi?',
+      saved: 'Mambu mabikididi.',
+      deleted: 'Mambu mafwisidi.',
+      loading: 'Ke vukisa…',
+      empty: 'Mambu ve.',
+      notConfigured: 'Supabase kizonama ve.',
+      error: 'Kuvanga mbi mu kuvukisa mambu.',
+      logoutConfirm: 'Kubasika?',
+      demoMode: 'Kizandu kia kumonisa — mambu ma lokal, ka me kwenda ku Supabase ve.',
+      accessDenied: 'Fwana kota na nkumbu mpi mfindu.'
+    }
+  },
+
+  // ------------------------------------------------------------
+  // Lingala (langue optionnelle — à valider par la communauté)
+  // ------------------------------------------------------------
+  ln: {
+    meta: {
+      description:
+        'Templo Árvore da Vida — Ndako ya Nzambi Kimbanguiste, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda, Angola.'
+    },
+    brand: {
+      name: 'Templo',
+      highlight: 'Árvore',
+      suffix: 'da Vida',
+      tagline: 'Ndako ya Nzambi · Calemba 2, Luanda',
+      sigle: 'T.A.V. — Q.G.'
+    },
+    nav: {
+      home: 'Ebandeli',
+      about: 'Na biso',
+      activities: 'Makita',
+      announcements: 'Nsango',
+      departments: 'Misala',
+      gallery: 'Bilili',
+      donations: 'Makabo',
+      contact: 'Kobenga biso',
+      dashboard: 'Etanda ya bokambi',
+      members: 'Bato ya ndako ya Nzambi',
+      reports: 'Mikanda',
+      settings: 'Bibongiseli',
+      logout: 'Kobima',
+      admin: 'Esika ya bakambi',
+      memberArea: 'Esika ya bato'
+    },
+    langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    hero: {
+      badge: 'Ndako ya Nzambi Kimbanguiste — Angola',
+      title: 'Esika ya bondimi, ya kokabola mpe ya kokola na molimo',
+      subtitle:
+        'Boyei malamu na Templo Árvore da Vida, na Calemba 2, pene na PEP — ndako ya Nzambi ya bato ya bomoyi, oyo ezali kokenda na bokambi ya Papa Simon Kimbangu Kiangani.',
+      ctaPrimary: 'Yeba ndako ya Nzambi',
+      ctaSecondary: 'Tala makita',
+      locationLabel: 'Esika biso tozali'
+    },
+    about: {
+      title: 'Na biso',
+      lead:
+        'Templo Árvore da Vida ezali ndako ya Nzambi Kimbanguiste na Angola, esangani na Calemba 2, pene na PEP, na Kilamba Kiaxi, Luanda.',
+      historyTitle: 'Lisolo na biso',
+      history:
+        'Ndako ya Nzambi Kimbanguiste ebotamaki na mosala ya profeta Simão Kimbangu, na Nkamba, mpe ezali na Angola bambula mingi. Templo Árvore da Vida ezali ndako ya Nzambi moko ya bato oyo bazali kozinga bondimi na Luanda, na boyokani ya Ndako ya Nzambi mpe na bokambi ya molimo ya Papa Simon Kimbangu Kiangani.',
+      valuesTitle: 'Mikano na biso',
+      values: [
+        { title: 'Bolingo — Bolingo', text: 'Koyamba bato nyonso na bolingo mpe na boboto ya Evanzelo.' },
+        { title: 'Mibeko — Mibeko', text: 'Kotambola elongo na bosepeli na mibeko ya Nzambi.' },
+        { title: 'Misala — Misala', text: 'Kosunga bato ya ndako ya Nzambi na misala ya solo ya bondimi mpe lisungi.' }
+      ],
+      identityTitle: 'Nkombo na biso',
+      identity: [
+        { label: 'Nkombo', value: 'Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)' },
+        { label: 'Bondimi', value: 'Ndako ya Nzambi Kimbanguiste' },
+        { label: 'Bokambi ya molimo', value: 'Papa Simon Kimbangu Kiangani' },
+        { label: 'Esika', value: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda' },
+        { label: 'Mboka', value: 'Angola' },
+        { label: 'Lema', value: 'Bolingo · Mibéko · Misala' }
+      ]
+    },
+    activities: {
+      title: 'Makita mpe bangonga',
+      subtitle: 'Makita ya ndako ya Nzambi ya mokolo na mokolo.',
+      empty: 'Mosala moko ezali te.',
+      days: {
+        MON: 'Mokolo ya yambo', TUE: 'Mokolo ya mibale', WED: 'Mokolo ya misato', THU: 'Mokolo ya minei', FRI: 'Mokolo ya mitano', SAT: 'Mokolo ya motoba', SUN: 'Eyenga',
+        MER: 'Mokolo ya misato', JEU: 'Mokolo ya minei', VEN: 'Mokolo ya mitano', DIM: 'Eyenga'
+      }
+    },
+    announcements: {
+      title: 'Nsango',
+      subtitle: 'Nsango ya sika ya ndako ya Nzambi.',
+      empty: 'Nsango moko ezali te.'
+    },
+    departments: {
+      title: 'Misala',
+      subtitle: 'Misala oyo ezali kotambwisa bomoyi ya ndako ya Nzambi.',
+      empty: 'Mosala moko ekomami te.'
+    },
+    gallery: {
+      title: 'Bilili',
+      subtitle: 'Bato mpe misala ya ndako ya Nzambi.',
+      items: [
+        { title: 'Losambo ya banzembo', text: 'Losambo na banzembo mpe na orchestre.' },
+        { title: 'Lisungi ya bato', text: 'Kokabola bilei na bato ya mposa.' },
+        { title: 'Kopema na molimo', text: 'Week-end ya losambo mpe koyekola.' },
+        { title: 'Likita ya Biblia', text: 'Koteyisa makambo ya ntoki.' }
+      ]
+    },
+    donations: {
+      title: 'Makabo mpe matabisi',
+      subtitle: 'Likabo na yo ezali kosunga misala ya ndako ya Nzambi.',
+      methodsTitle: 'Nzela ya kokaba',
+      note: 'Mpo na makabo ya mboundu, kende epai ya sekretari na mikolo ya losambo.',
+      empty: 'Nzela ya kokaba ekomami na nsima.'
+    },
+    contact: {
+      title: 'Kobenga biso',
+      subtitle: 'Solola na biso to yaka kotala biso na Calemba 2.',
+      nom: 'Nkombo na yo',
+      email: 'Email na yo',
+      message: 'Nsango na yo',
+      send: 'Tinda nsango',
+      sending: 'Ezali kotinda…',
+      address: 'Esika',
+      phone: 'Telefone',
+      emailLabel: 'Email',
+      success: 'Nsango na yo etindami malamu. Tokozongisa yo nsima ya moke.',
+      error: 'Ezali na likambo na kotinda. Meká lisusu.'
+    },
+    footer: {
+      rights: 'Makoki nyonso ebatelami.',
+      madeWith: 'Ndako ya Nzambi ya bomoyi, na mosala ya Calemba 2.'
+    },
+    admin: {
+      loginTitle: 'Esika ya bakambi',
+      loginSubtitle: 'Kota na email mpe motindo ya nkuku na yo.',
+      email: 'Email',
+      password: 'Motindo ya nkuku',
+      login: 'Kota',
+      loggingIn: 'Ezali kokota…',
+      invalid: 'Makambo ya kokota ezali malamu te. Meká lisusu.',
+      backToSite: 'Zonga na site',
+      dashboardTitle: 'Etanda ya bokambi',
+      welcome: 'Boyei malamu',
+      stats: {
+        members: 'Bato nyonso',
+        activities: 'Misala ya mobu oyo',
+        reports: 'Mikanda ezali kozela',
+        announcements: 'Nsango ya polele'
+      },
+      nextActivities: 'Misala oyo ekoya',
+      recentReports: 'Mikanda ya sika',
+      membersTitle: 'Bato ya ndako ya Nzambi',
+      reportsTitle: 'Mikanda',
+      announcementsTitle: 'Nsango',
+      newLabel: 'Kobakisa',
+      editLabel: 'Kobongisa',
+      deleteLabel: 'Kolimwisa',
+      saveLabel: 'Kobomba',
+      cancelLabel: 'Kotika',
+      confirmDelete: 'Kolimwisa eloko oyo?',
+      saved: 'Ekomami.',
+      deleted: 'Elimwisami.',
+      loading: 'Ezali kozwa…',
+      empty: 'Eloko te.',
+      notConfigured: 'Supabase ezali te.',
+      error: 'Likambo na kozwa mikapo.',
+      logoutConfirm: 'Kobima?',
+      demoMode: 'Etanda ya demos — mikapo ya lokal, ezali kokende na Supabase te.',
+      accessDenied: 'Esengeli kokota liboso.'
     }
   }
 };
 
+const SUPPORTED_LANGS = Object.keys(translations);
 let currentLang = 'pt';
 
 function getSavedLang() {
@@ -314,12 +654,10 @@ function setLanguage(lang, options) {
   try {
     localStorage.setItem('preferredLanguage', lang);
   } catch (e) { /* stockage indisponible */ }
-  if (typeof window !== 'undefined' && typeof window.onLanguageChange === 'function') {
-    window.onLanguageChange(lang);
-  }
-  if (!options || options.silent !== true) {
-    // compatibilité : si une page expose un rendu, le rafraîchir
-    if (typeof window !== 'undefined' && typeof window.refreshContent === 'function') {
+  if (typeof window !== 'undefined') {
+    if (typeof window.onLanguageChange === 'function') {
+      window.onLanguageChange(lang);
+    } else if ((!options || options.silent !== true) && typeof window.refreshContent === 'function') {
       window.refreshContent();
     }
   }
@@ -327,14 +665,18 @@ function setLanguage(lang, options) {
 
 function t(key) {
   var parts = String(key).split('.');
-  var node = translations[currentLang];
-  for (var i = 0; i < parts.length; i++) {
-    if (node && node[parts[i]] !== undefined) node = node[parts[i]];
-    else return key;
+  var chain = [translations[currentLang], translations.pt];
+  for (var c = 0; c < chain.length; c++) {
+    var node = chain[c];
+    for (var i = 0; i < parts.length; i++) {
+      if (node && node[parts[i]] !== undefined) node = node[parts[i]];
+      else { node = undefined; break; }
+    }
+    if (node !== undefined) return node;
   }
-  return node;
+  return key;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { translations, t, setLanguage };
+  module.exports = { translations, SUPPORTED_LANGS, t, setLanguage, getSavedLang };
 }

@@ -29,10 +29,13 @@
             <path d="M24 9v30M24 20c-4-6-10-7-14-7 1 6 6 10 14 10M24 20c4-6 10-7 14-7-1 6-6 10-14 10M24 28c-3-4-8-5-11-5 1 4 5 7 11 7M24 28c3-4 8-5 11-5-1 4-5 7-11 7" stroke="#e3b448" stroke-width="2.4" stroke-linecap="round" fill="none"/>
           </svg>
         </span>
-        <span class="brand-text">
-          <strong data-i18n="brand.name">Templo</strong>
-          <em data-i18n="brand.highlight">Árvore</em>
-          <span data-i18n="brand.suffix">da Vida</span>
+        <span class="brand-stack">
+          <span class="brand-text">
+            <strong data-i18n="brand.name">Templo</strong>
+            <em data-i18n="brand.highlight">Árvore</em>
+            <span data-i18n="brand.suffix">da Vida</span>
+          </span>
+          <span class="brand-sigle" data-i18n="brand.sigle">T.A.V. — Q.G.</span>
         </span>
       </a>
 
@@ -48,12 +51,15 @@
           <li><a href="#announcements" data-i18n="nav.announcements">Anúncios</a></li>
           <li><a href="#departments" data-i18n="nav.departments">Departamentos</a></li>
           <li><a href="#gallery" data-i18n="nav.gallery">Galeria</a></li>
+          <li><a href="#donations" data-i18n="nav.donations">Dons</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contacto</a></li>
         </ul>
         <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label="Idioma / Langue">
-            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT</button>
-            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          <div class="lang-switch" role="group" aria-label="Idioma / Langue / Ndínga">
+            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true" title="Português">PT</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+            <button type="button" class="lang-btn" data-lang="kg" aria-pressed="false" title="Kikongo">KG</button>
+            <button type="button" class="lang-btn" data-lang="ln" aria-pressed="false" title="Lingala">LN</button>
           </div>
           <a class="btn btn-outline btn-sm" href="admin.html" data-i18n="nav.admin">Área reservada</a>
         </div>
@@ -162,6 +168,18 @@
       </div>
     </section>
 
+    <!-- DONATIONS -->
+    <section class="section section-donations" id="donations">
+      <div class="container">
+        <header class="section-head">
+          <h2 data-i18n="donations.title">Dons et offrandes</h2>
+          <p class="section-lead" data-i18n="donations.subtitle"></p>
+        </header>
+        <div class="donations-grid" id="donations-list" aria-live="polite"></div>
+        <p class="donations-note" data-i18n="donations.note"></p>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section class="section section-alt" id="contact">
       <div class="container">
@@ -184,6 +202,7 @@
               <label for="contact-message" data-i18n="contact.message">A sua mensagem</label>
               <textarea id="contact-message" name="message" rows="5" required></textarea>
             </div>
+            <input type="hidden" name="lang" value="pt">
             <!-- honeypot anti-spam -->
             <div class="hp-field" aria-hidden="true">
               <label for="contact-website">Website</label>
@@ -219,7 +238,7 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-brand">Templo <em>Árvore</em> da Vida</p>
-        <p class="footer-tagline" data-i18n="brand.tagline">Igreja Kimbanguista · Calemba 2, Luanda</p>
+        <p class="footer-tagline"><span data-i18n="brand.sigle">T.A.V. — Q.G.</span> · <span data-i18n="brand.tagline">Igreja Kimbanguista · Calemba 2, Luanda</span></p>
       </div>
       <div class="footer-meta">
         <p><span id="footer-year">2026</span> · Templo Árvore da Vida · <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>

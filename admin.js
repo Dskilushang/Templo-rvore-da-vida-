@@ -1,7 +1,8 @@
 // admin.js — espace d'administration du Templo Árvore da Vida.
 // Authentification : Supabase Auth (email + mot de passe) quand Supabase est
-// configuré. Sinon, un mode démonstration local (sessionStorage) permet de
-// visualiser le tableau de bord avec les données de repli de data.js.
+// configuré. Sinon, mode démonstration local (sessionStorage + localStorage)
+// pour visualiser et tester l'admin avec les données de repli de data.js.
+
 (function () {
   'use strict';
 
@@ -13,20 +14,17 @@
 
   var state = {
     user: null,
-    page: 'dashboard'
+    page: 'dashboard',
+    editing: null // { collection, id } | null
   };
 
-  /* ---------- Éléments ---------- */
-  var views = {
-    loading: function () { return Utils.$('#view-loading'); },
-    login: function () { return Utils.$('#view-login'); },
-    app: function () { return Utils.$('#view-app'); }
-  };
-
+  /* ---------- Vues ---------- */
+  var VIEW_IDS = ['#view-loading', '#view-login', '#view-app'];
   function showView(name) {
-    Object.keys(views).forEach(function (key) {
-      var el = views[key]();
-      if (el) el.hidden = key !== name;
+    var map = { loading: '#view-loading', login: '#view-login', app: '#view-app' };
+    VIEW_IDS.forEach(function (sel) {
+      var el = Utils.$(sel);
+      if (el) el.hidden = sel !== map[name];
     });
   }
 
@@ -34,12 +32,15 @@
   function initialLang() {
     var saved = getSavedLang();
     if (saved) return saved;
-    return cfg.defaultLanguage || 'pt';
+    var def = cfg.defaultLanguage || 'pt';
+    var langs = (cfg.church && cfg.church.languages) || [];
+    if (langs.length && langs.indexOf(def) === -1) return langs[0];
+    return def;
   }
 
   function applyTranslations() {
     currentLang = currentLang || initialLang();
-    document.documentElement.lang = currentLang === 'fr' ? 'fr' : 'pt';
+    document.documentElement.lang = currentLang;
 
     Utils.$$('[data-i18n]').forEach(function (el) {
       var value = t(el.getAttribute('data-i18n'));
@@ -52,15 +53,14 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    if (state.page) {
-      var titleEl = Utils.$('#page-title');
-      if (titleEl) titleEl.textContent = pageTitle(state.page);
-    }
+    var titleEl = Utils.$('#page-title');
+    if (titleEl && state.user) titleEl.textContent = pageTitle(state.page);
   }
 
   function pageTitle(page) {
     var keys = {
       dashboard: 'admin.dashboardTitle',
+      activites: 'nav.activities',
       membres: 'admin.membersTitle',
       rapports: 'admin.reportsTitle',
       annonces: 'admin.announcementsTitle'
@@ -71,10 +71,12 @@
   /* ---------- Authentification ---------- */
   async function getSession() {
     if (DataService.isConfigured()) {
-      var res = await window.supabaseClient.auth.getSession();
-      if (res && res.data && res.data.session && res.data.session.user) {
-        return { user: res.data.session.user, demo: false };
-      }
+      try {
+        var res = await window.supabaseClient.auth.getSession();
+        if (res && res.data && res.data.session && res.data.session.user) {
+          return { user: res.data.session.user, demo: false };
+        }
+      } catch (e) { /* ignore */ }
       return null;
     }
     try {
@@ -90,12 +92,9 @@
       if (res.error) throw res.error;
       return { user: res.data.user, demo: false };
     }
-    // Mode démonstration local
     if (email.trim().toLowerCase() === DEMO_EMAIL && password === DEMO_PASSWORD) {
       var user = { email: DEMO_EMAIL, id: 'demo' };
-      try {
-        sessionStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(user));
-      } catch (e) { /* ignore */ }
+      try { sessionStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(user)); } catch (e) { /* ignore */ }
       return { user: user, demo: true };
     }
     throw new Error('invalid-credentials');
@@ -107,13 +106,15 @@
     }
     try { sessionStorage.removeItem(DEMO_SESSION_KEY); } catch (e) { /* ignore */ }
     state.user = null;
+    state.editing = null;
     showView('login');
   }
 
   function updateDemoHint() {
-    var hints = [Utils.$('#demo-hint'), Utils.$('#demo-banner')];
-    hints.forEach(function (el) { if (el) el.hidden = DataService.isConfigured(); });
-
+    ['#demo-hint', '#demo-banner'].forEach(function (sel) {
+      var el = Utils.$(sel);
+      if (el) el.hidden = DataService.isConfigured();
+    });
     if (!DataService.isConfigured()) {
       var emailInput = Utils.$('#login-email');
       var passInput = Utils.$('#login-password');
@@ -122,13 +123,55 @@
     }
   }
 
-  /* ---------- Rendu des pages ---------- */
+  /* ---------- Définitions des collections (CRUD) ---------- */
+  var JOUR_OPTIONS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+  var COLLECTIONS = {
+    activites: {
+      titleKey: 'nav.activities',
+      orderBy: 'jour',
+      fields: [
+        { name: 'jour', label: { pt: 'Dia', fr: 'Jour', kg: 'Lumbu', ln: 'Mokolo' }, type: 'select', options: JOUR_OPTIONS, required: true },
+        { name: 'heure', label: { pt: 'Hora', fr: 'Heure', kg: 'Ngonga', ln: 'Ngonga' }, required: true },
+        { name: 'titre', label: { pt: 'Título', fr: 'Titre', kg: 'Ntu ya kisalu', ln: 'Ntu ya mosala' }, required: true }
+      ],
+      columns: ['jour', 'heure', 'titre']
+    },
+    membres: {
+      titleKey: 'admin.membersTitle',
+      fields: [
+        { name: 'nom', label: { pt: 'Nome', fr: 'Nom', kg: 'Nkumbu', ln: 'Nkombo' }, required: true },
+        { name: 'departement', label: { pt: 'Departamento', fr: 'Département', kg: 'Kibundu', ln: 'Mosala' } }
+      ],
+      columns: ['nom', 'departement']
+    },
+    rapports: {
+      titleKey: 'admin.reportsTitle',
+      fields: [
+        { name: 'nom', label: { pt: 'Nome do relatório', fr: 'Nom du rapport', kg: 'Nkumbu ya mukanda', ln: 'Nkombo ya mukanda' }, required: true },
+        { name: 'departement', label: { pt: 'Departamento', fr: 'Département', kg: 'Kibundu', ln: 'Mosala' } }
+      ],
+      columns: ['nom', 'departement']
+    },
+    annonces: {
+      titleKey: 'admin.announcementsTitle',
+      allowNew: true,
+      fields: [
+        { name: 'titre', label: { pt: 'Título', fr: 'Titre', kg: 'Ntu ya nsangu', ln: 'Ntu ya nsango' }, required: true },
+        { name: 'contenu', label: { pt: 'Conteúdo', fr: 'Contenu', kg: 'Nsangu', ln: 'Nsango' }, type: 'textarea' }
+      ],
+      columns: ['titre']
+    }
+  };
+
+  /* ---------- Rendu ---------- */
   async function renderPage(page) {
     var content = Utils.$('#content-area');
     var titleEl = Utils.$('#page-title');
     if (!content) return;
 
     state.page = page;
+
     Utils.$$('.admin-nav-item').forEach(function (btn) {
       var active = btn.dataset.page === page;
       btn.classList.toggle('active', active);
@@ -138,18 +181,17 @@
     if (titleEl) titleEl.textContent = pageTitle(page);
     content.innerHTML = '<p class="empty">' + esc(t('admin.loading')) + '</p>';
 
-    var html = '';
+    var html;
     try {
       if (page === 'dashboard') html = await renderDashboard();
-      else if (page === 'membres') html = await renderMembers();
-      else if (page === 'rapports') html = await renderReports();
-      else if (page === 'annonces') html = await renderAnnouncementsAdmin();
+      else if (COLLECTIONS[page]) html = await renderCollection(page);
       else html = '<p class="empty">' + esc(t('admin.empty')) + '</p>';
     } catch (error) {
       console.error(error);
       html = '<div class="alert alert-error" role="alert">' + esc(t('admin.error')) + '</div>';
     }
     content.innerHTML = html;
+    bindCollectionEvents(page);
   }
 
   async function renderDashboard() {
@@ -207,44 +249,172 @@
       '</section>';
   }
 
-  async function renderMembers() {
-    var res = await DataService.select('membres', { orderBy: 'nom' });
-    if (res.error) throw res.error;
-    var rows = res.data || [];
-    if (!rows.length) return '<p class="empty">' + esc(t('admin.empty')) + '</p>';
-    return '<section class="panel"><ul class="rows">' + rows.map(function (m) {
-      return '<li class="row">' +
-        '<span class="row-main">' + esc(Utils.safe(m.nom)) + '</span>' +
-        '<span class="row-side badge-soft">' + esc(Utils.safe(m.departement)) + '</span>' +
-        '</li>';
-    }).join('') + '</ul></section>';
+  function fieldLabel(field) {
+    return field.label[currentLang] || field.label.pt || field.name;
   }
 
-  async function renderReports() {
-    var res = await DataService.select('rapports', { orderBy: 'nom' });
-    if (res.error) throw res.error;
-    var rows = res.data || [];
-    if (!rows.length) return '<p class="empty">' + esc(t('admin.empty')) + '</p>';
-    return '<section class="panel"><ul class="rows">' + rows.map(function (r) {
-      return '<li class="row"><span class="row-main">' + esc(Utils.safe(r.nom)) + '</span></li>';
-    }).join('') + '</ul></section>';
+  function renderForm(collection, item) {
+    var def = COLLECTIONS[collection];
+    item = item || {};
+    var fieldsHtml = def.fields.map(function (field) {
+      var id = 'f-' + field.name;
+      var value = Utils.safe(item[field.name]);
+      var input;
+      if (field.type === 'textarea') {
+        input = '<textarea id="' + id + '" name="' + field.name + '" rows="3">' + esc(value) + '</textarea>';
+      } else if (field.type === 'select') {
+        input = '<select id="' + id + '" name="' + field.name + '"' + (field.required ? ' required' : '') + '>' +
+          field.options.map(function (opt) {
+            var selected = opt === (item[field.name] || field.options[0]) ? ' selected' : '';
+            return '<option value="' + esc(opt) + '"' + selected + '>' + esc(Utils.dayLabel(opt)) + '</option>';
+          }).join('') + '</select>';
+      } else {
+        input = '<input id="' + id + '" name="' + field.name + '" type="text" value="' + esc(value) + '"' +
+          (field.required ? ' required' : '') + '>';
+      }
+      return '<div class="field">' +
+        '<label for="' + id + '">' + esc(fieldLabel(field)) + (field.required ? ' *' : '') + '</label>' +
+        input + '</div>';
+    }).join('');
+
+    return '<form class="crud-form card" id="crud-form" data-collection="' + esc(collection) + '">' +
+      fieldsHtml +
+      '<div class="crud-actions">' +
+        '<button type="submit" class="btn btn-primary btn-sm">' + esc(t('admin.saveLabel')) + '</button>' +
+        '<button type="button" class="btn btn-ghost-dark btn-sm" id="crud-cancel">' + esc(t('admin.cancelLabel')) + '</button>' +
+      '</div>' +
+      '<p class="form-message" id="crud-message" hidden></p>' +
+      '</form>';
   }
 
-  async function renderAnnouncementsAdmin() {
-    var res = await DataService.select('annonces', { orderBy: 'created_at', ascending: false });
+  async function renderCollection(collection) {
+    var def = COLLECTIONS[collection];
+    var opts = { orderBy: def.orderBy || 'nom' };
+    if (collection === 'annonces') { opts = { orderBy: 'created_at', ascending: false }; }
+    var res = await DataService.select(collection, opts);
     if (res.error) throw res.error;
     var rows = res.data || [];
-    if (!rows.length) return '<p class="empty">' + esc(t('admin.empty')) + '</p>';
-    return '<section class="panel"><ul class="rows">' + rows.map(function (a) {
-      var date = Utils.formatDate(a.created_at, currentLang);
-      return '<li class="row">' +
-        '<span class="row-main">' + esc(Utils.safe(a.titre)) + '</span>' +
-        (date ? '<span class="row-side">' + esc(date) + '</span>' : '') +
-        '</li>';
-    }).join('') + '</ul></section>';
+    if (collection === 'activites') {
+      var dayOrder = JOUR_OPTIONS;
+      rows = rows.slice().sort(function (a, b) {
+        return dayOrder.indexOf(String(a.jour).toUpperCase()) - dayOrder.indexOf(String(b.jour).toUpperCase());
+      });
+    }
+
+    var editingItem = null;
+    if (state.editing && state.editing.collection === collection && state.editing.id !== 'new') {
+      editingItem = rows.find(function (r) { return String(r.id) === String(state.editing.id); }) || null;
+    }
+    var showForm = !!(state.editing && state.editing.collection === collection);
+    var isNew = showForm && state.editing.id === 'new';
+
+    var rowsHtml = rows.length
+      ? rows.map(function (item) {
+          var cells = def.fields.map(function (field) {
+            var raw = Utils.safe(item[field.name]);
+            var display = field.name === 'jour' ? Utils.dayLabel(raw) : raw;
+            return '<span class="cell-' + field.name + '">' + esc(display) + '</span>';
+          }).join(' ');
+          return '<li class="row crud-row">' +
+            '<span class="row-main">' + cells + '</span>' +
+            '<span class="row-actions">' +
+              '<button type="button" class="btn-mini" data-action="edit" data-id="' + esc(item.id) + '">' +
+                esc(t('admin.editLabel')) + '</button>' +
+              '<button type="button" class="btn-mini btn-mini-danger" data-action="delete" data-id="' + esc(item.id) + '">' +
+                esc(t('admin.deleteLabel')) + '</button>' +
+            '</span>' +
+            '</li>';
+        }).join('')
+      : '<li class="empty">' + esc(t('admin.empty')) + '</li>';
+
+    return '' +
+      (res.fallback ? '<p class="demo-banner">' + esc(t('admin.demoMode')) + '</p>' : '') +
+      '<div class="panel-head">' +
+        '<button type="button" class="btn btn-primary btn-sm" id="crud-new">+ ' + esc(t('admin.newLabel')) + '</button>' +
+      '</div>' +
+      (showForm ? renderForm(collection, isNew ? {} : editingItem || {}) : '') +
+      '<section class="panel ' + (showForm ? 'panel-dim' : '') + '">' +
+        '<ul class="rows" id="crud-rows" data-collection="' + esc(collection) + '">' + rowsHtml + '</ul>' +
+      '</section>';
   }
 
-  /* ---------- Événements ---------- */
+  /* ---------- Événements CRUD ---------- */
+  function bindCollectionEvents(collection) {
+    if (!COLLECTIONS[collection]) return;
+
+    var newBtn = Utils.$('#crud-new');
+    if (newBtn) {
+      newBtn.addEventListener('click', function () {
+        state.editing = { collection: collection, id: 'new' };
+        renderPage(collection);
+      });
+    }
+
+    var cancelBtn = Utils.$('#crud-cancel');
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', function () {
+        state.editing = null;
+        renderPage(collection);
+      });
+    }
+
+    var form = Utils.$('#crud-form');
+    if (form) {
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var messageEl = Utils.$('#crud-message');
+        var payload = {};
+        var def = COLLECTIONS[collection];
+        def.fields.forEach(function (field) {
+          var input = form.querySelector('[name="' + field.name + '"]');
+          if (input) payload[field.name] = input.value.trim();
+        });
+        var id = state.editing && state.editing.id;
+        var result;
+        try {
+          if (id === 'new') result = await DataService.insert(collection, payload);
+          else result = await DataService.update(collection, id, payload);
+          if (result.error) throw result.error;
+          state.editing = null;
+          await renderPage(collection);
+          var notif = Utils.$('#page-title');
+          if (notif) { /* feedback discret via message global */ }
+        } catch (error) {
+          console.error(error);
+          Utils.showMessage(messageEl, t('admin.error'), 'error');
+        }
+      });
+    }
+
+    var rowsEl = Utils.$('#crud-rows');
+    if (rowsEl) {
+      rowsEl.addEventListener('click', async function (event) {
+        var btn = event.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var id = btn.getAttribute('data-id');
+
+        if (action === 'edit') {
+          state.editing = { collection: collection, id: id };
+          renderPage(collection);
+        } else if (action === 'delete') {
+          if (!window.confirm(t('admin.confirmDelete'))) return;
+          try {
+            var res = await DataService.remove(collection, id);
+            if (res.error) throw res.error;
+            await renderPage(collection);
+          } catch (error) {
+            console.error(error);
+            var content = Utils.$('#content-area');
+            if (content) content.insertAdjacentHTML('afterbegin',
+              '<div class="alert alert-error" role="alert">' + esc(t('admin.error')) + '</div>');
+          }
+        }
+      });
+    }
+  }
+
+  /* ---------- Événements généraux ---------- */
   function bindEvents() {
     Utils.$$('.lang-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -260,10 +430,6 @@
         var password = Utils.$('#login-password').value;
         var messageEl = Utils.$('#login-message');
         var submitBtn = Utils.$('#login-submit');
-
-        if (!DataService.isConfigured() && !(email.trim().toLowerCase() === DEMO_EMAIL && password === DEMO_PASSWORD)) {
-          // en l'absence de Supabase, signaler si un projet réel est attendu
-        }
 
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -288,6 +454,7 @@
 
     Utils.$$('.admin-nav-item').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        state.editing = null;
         renderPage(btn.dataset.page);
         var sidebar = Utils.$('#admin-sidebar');
         if (sidebar) sidebar.classList.remove('open');
@@ -335,7 +502,6 @@
       showView('login');
     }
 
-    // réagir aux changements de session Supabase (expiration, déconnexion)
     if (DataService.isConfigured() && window.supabaseClient) {
       window.supabaseClient.auth.onAuthStateChange(function (event, sess) {
         if (!sess && event === 'SIGNED_OUT') showView('login');

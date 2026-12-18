@@ -15,10 +15,35 @@ test('l\'identité est correcte : Árvore (pas rvore)', () => {
   assert.match(read('config.js'), /Templo Árvore da Vida/);
 });
 
+test('le sigle T.A.V. — Q.G. est présent', () => {
+  assert.match(read('config.js'), /sigle: 'T\.A\.V\.'/);
+  assert.match(read('config.js'), /generation: 'Quarta Geração'/);
+  assert.match(read('index.html'), /T\.A\.V\. — Q\.G\./);
+  assert.match(read('i18n.js'), /T\.A\.V\. — Q\.G\./);
+});
+
 test('l\'adresse indique Calemba 2 et la PEP', () => {
   const cfg = read('config.js');
   assert.match(cfg, /Calemba 2/);
   assert.match(cfg, /PEP/);
+});
+
+test('les 4 langues (PT, FR, KG, LN) sont proposées dans les pages', () => {
+  for (const page of ['index.html', 'admin.html']) {
+    const html = read(page);
+    for (const lang of ['pt', 'fr', 'kg', 'ln']) {
+      assert.match(html, new RegExp(`data-lang="${lang}"`), `${page}: bouton ${lang} manquant`);
+    }
+  }
+});
+
+test('la section Dons existe avec les méthodes configurables', () => {
+  const html = read('index.html');
+  assert.match(html, /id="donations"/);
+  assert.match(html, /id="donations-list"/);
+  const cfg = read('config.js');
+  assert.match(cfg, /donations:/);
+  assert.match(cfg, /methods:/);
 });
 
 test('tous les fichiers locaux référencés par les pages existent', () => {

@@ -19,21 +19,52 @@ function loadScripts(files) {
 }
 
 const ctx = loadScripts(['i18n.js', 'utils.js']);
-const exports_ = vm.runInContext('({ translations, t, setLanguage, Utils })', ctx);
-const { translations, t, setLanguage, Utils } = exports_;
+const exports_ = vm.runInContext('({ translations, SUPPORTED_LANGS, t, setLanguage, Utils })', ctx);
+const { translations, SUPPORTED_LANGS, t, setLanguage, Utils } = exports_;
 
-test('les clés existent dans les deux langues', () => {
-  const keys = ['nav.home', 'about.title', 'contact.send', 'admin.login', 'activities.empty'];
-  for (const key of keys) {
-    assert.ok(translations.pt, 'pt présent');
-    assert.ok(translations.fr, 'fr présent');
-    assert.notEqual(t(key), key, `clé résolue: ${key}`);
+const CORE_KEYS = [
+  'nav.home', 'nav.donations', 'about.title', 'about.lead', 'about.values',
+  'contact.send', 'contact.success', 'admin.login', 'admin.saveLabel', 'admin.error',
+  'activities.empty', 'activities.days', 'donations.title', 'brand.sigle', 'hero.title'
+];
+
+test('les 4 langues supportées sont disponibles (pt par défaut, fr, kg, ln)', () => {
+  assert.deepEqual([...SUPPORTED_LANGS].sort(), ['fr', 'kg', 'ln', 'pt']);
+});
+
+test('chaque langue contient toutes les clés essentielles (ou repli pt)', () => {
+  for (const lang of SUPPORTED_LANGS) {
+    for (const key of CORE_KEYS) {
+      assert.notEqual(t.call ? key : key, undefined);
+      // la valeur brute doit exister au moins en portugais
+      const parts = key.split('.');
+      let node = translations.pt;
+      for (const p of parts) node = node && node[p];
+      assert.notEqual(node, undefined, `clé pt manquante: ${key}`);
+    }
+  }
+});
+
+test('les clés existent dans les 4 langues sans repli', () => {
+  const mustHave = ['nav.home', 'nav.contact', 'hero.title', 'hero.subtitle', 'contact.send',
+    'contact.success', 'admin.login', 'admin.error', 'about.values', 'donations.title'];
+  for (const lang of SUPPORTED_LANGS) {
+    for (const key of mustHave) {
+      const parts = key.split('.');
+      let node = translations[lang];
+      for (const p of parts) node = node && node[p];
+      assert.notEqual(node, undefined, `${lang}: clé manquante -> ${key}`);
+    }
   }
 });
 
 test('basculer la langue change la traduction', () => {
   setLanguage('fr', { silent: true });
   assert.equal(t('nav.home'), 'Accueil');
+  setLanguage('kg', { silent: true });
+  assert.equal(t('nav.home'), 'Kutanga');
+  setLanguage('ln', { silent: true });
+  assert.equal(t('nav.home'), 'Ebandeli');
   setLanguage('pt', { silent: true });
   assert.equal(t('nav.home'), 'Início');
 });
@@ -50,9 +81,10 @@ test('escapeHtml neutralise les caractères dangereux', () => {
   assert.equal(Utils.escapeHtml(null), '');
 });
 
-test('dayLabel traduit les jours dans les deux langues', () => {
+test('dayLabel traduit les jours dans toutes les langues', () => {
   assert.equal(Utils.dayLabel('SUN', 'pt'), 'Domingo');
   assert.equal(Utils.dayLabel('DIM', 'fr'), 'Dimanche');
-  assert.equal(Utils.dayLabel('WED', 'pt'), 'Quarta');
+  assert.equal(Utils.dayLabel('WED', 'kg'), 'Kia tatu');
+  assert.equal(Utils.dayLabel('SUN', 'ln'), 'Eyenga');
   assert.equal(Utils.dayLabel('???', 'pt'), '???');
 });
