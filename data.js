@@ -18,10 +18,12 @@ const FALLBACK_DATA = {
     { id: 8, nom: 'Sarah B.', departement: 'Conseil des sages' }
   ],
   activites: [
-    { id: 1, jour: 'WED', heure: '09:00 – 13:00', titre: 'Encontro das Mamães' },
-    { id: 2, jour: 'THU', heure: '09:00 – 16:00', titre: 'Consulta Profética' },
-    { id: 3, jour: 'FRI', heure: '16:00 – 18:00', titre: 'Culto de Oração e Libertação' },
-    { id: 4, jour: 'SUN', heure: '16:00 – 18:00', titre: 'Culto de Louvor e Adoração' }
+    { id: 1, jour: 'TUE', heure: 'Noite toda', titre: 'Noite da Intercessão' },
+    { id: 2, jour: 'WED', heure: '09:00 – 12:00', titre: 'Dia das Mamã Muilu' },
+    { id: 3, jour: 'THU', heure: '09:00 – 15:00', titre: 'Consulta Profética' },
+    { id: 4, jour: 'FRI', heure: '16:00 – 18:00', titre: 'Culto de Combate Espiritual' },
+    { id: 5, jour: 'SAT', heure: 'A definir', titre: 'Ensaios, reunião, preparativos' },
+    { id: 6, jour: 'SUN', heure: '09:00 – 14:00', titre: 'Culto de Louvor e Adoração' }
   ],
   rapports: [
     { id: 1, nom: 'Rapport Chorale – Avril 2025' },

@@ -34,7 +34,7 @@ test('DataService bascule en mode démo quand Supabase est absent', async () => 
   assert.equal(configured, false);
   const res = await vm.runInContext("DataService.select('activites')", ctx);
   assert.equal(res.fallback, true);
-  assert.equal(res.data.length, 4);
+  assert.ok(res.data.length >= 6);
 });
 
 test('CRUD en mode démo : insert, update, remove', async () => {
@@ -62,7 +62,7 @@ test('les compteurs reflètent le magasin démo', async () => {
   const c = await vm.runInContext("DataService.count('departements')", ctx);
   assert.equal(c.count, 7);
   const act = await vm.runInContext("DataService.count('activites')", ctx);
-  assert.equal(act.count, 4);
+  assert.equal(act.count, 6);
 });
 
 test('tri par ordre alphabétique', async () => {

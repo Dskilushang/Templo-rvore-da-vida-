@@ -15,11 +15,50 @@ test('l\'identité est correcte : Árvore (pas rvore)', () => {
   assert.match(read('config.js'), /Templo Árvore da Vida/);
 });
 
-test('le sigle T.A.V. — Q.G. est présent', () => {
-  assert.match(read('config.js'), /sigle: 'T\.A\.V\.'/);
-  assert.match(read('config.js'), /generation: 'Quarta Geração'/);
-  assert.match(read('index.html'), /T\.A\.V\. — Q\.G\./);
-  assert.match(read('i18n.js'), /T\.A\.V\. — Q\.G\./);
+test('le nom et le sigle officiels sont présents (4ª Geração)', () => {
+  const cfg = read('config.js');
+  assert.match(cfg, /sigle: 'T\.A\.V\.'/);
+  assert.match(cfg, /generation: '4ª Geração'/);
+  assert.match(cfg, /fullName: 'Templo Árvore da Vida — 4ª Geração \(T\.A\.V\.\)'/);
+  assert.match(read('index.html'), /T\.A\.V\. — 4ª Geração/);
+  assert.match(read('i18n.js'), /T\.A\.V\. — 4ª Geração/);
+});
+
+test('le verset Apocalipse 22:14 et le logo officiel sont intégrés', () => {
+  assert.match(read('config.js'), /verse: 'Apocalipse 22:14'/);
+  assert.match(read('index.html'), /logo-templo-arvore-da-vida/);
+  assert.match(read('index.html'), /cartaz-oficial/);
+  for (const asset of ['assets/img/logo-templo-arvore-da-vida.png', 'assets/img/logo-templo-arvore-da-vida.webp',
+    'assets/img/cartaz-oficial.jpg', 'assets/img/favicon-128.png']) {
+    assert.ok(existsSync(resolve(root, asset)), `asset manquant: ${asset}`);
+  }
+});
+
+test('les coordonnées officielles sont renseignées', () => {
+  const cfg = read('config.js');
+  assert.match(cfg, /temploarvordavida@gmail\.com/);
+  assert.match(cfg, /931 089 204/);
+  assert.match(cfg, /921 227 093/);
+  assert.match(cfg, /948 226 809/);
+  assert.match(cfg, /945 125 149/);
+  // plus de placeholders
+  assert.doesNotMatch(cfg, /999 999 999/);
+  assert.doesNotMatch(cfg, /contacto@temploarvoredavida\.ao/);
+  assert.doesNotMatch(read('index.html'), /999 999 999/);
+});
+
+test('le programme officiel des cultes est configuré', () => {
+  const cfg = read('config.js');
+  assert.match(cfg, /Noite da Intercessão/);
+  assert.match(cfg, /Dia das Mamã Muilu/);
+  assert.match(cfg, /Consulta Profética/);
+  assert.match(cfg, /Culto de Combate Espiritual/);
+  assert.match(cfg, /Culto de Louvor e Adoração/);
+});
+
+test('les moyens de dons sont vides (à renseigner manuellement plus tard)', () => {
+  const cfg = read('config.js');
+  assert.match(cfg, /methods: \[\]/);
 });
 
 test('l\'adresse indique Calemba 2 et la PEP', () => {
@@ -83,13 +122,12 @@ test('aucun mot de passe en dur ne reste dans les pages', () => {
   }
 });
 
-test('le nom du leader est bien « Papa Simon Kimbangu Kiangani » (ni Pape ni Simão)', () => {
+test('le nom du leader est bien « Papa Simão Kimbangu Kiangani » (jamais « Pape »)', () => {
   for (const file of ['config.js', 'i18n.js', 'README.md', 'index.html', 'admin.html']) {
     const content = read(file);
-    assert.doesNotMatch(content, /Pape\s/, `${file} ne doit pas utiliser « Pape »`);
-    assert.doesNotMatch(content, /Papa\s+Simão/, `${file} : le prénom du Papa s'écrit Simon`);
+    assert.doesNotMatch(content, /\bPape\s/, `${file} ne doit pas utiliser « Pape »`);
   }
-  assert.match(read('config.js'), /Papa Simon Kimbangu Kiangani/);
+  assert.match(read('config.js'), /Papa Simão Kimbangu Kiangani/);
 });
 
 test('« Bolingo » n\'est jamais présenté comme un lieu : c\'est le slogan kimbanguiste', () => {

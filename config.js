@@ -14,10 +14,10 @@ window.APP_CONFIG = Object.assign(
 
     church: {
       name: 'Templo Árvore da Vida',
+      generation: '4ª Geração',
+      fullName: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)',
       sigle: 'T.A.V.',
-      generation: 'Quarta Geração',
-      sigleFull: 'T.A.V. — Q.G.',
-      fullName: 'Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)',
+      sigleFull: 'T.A.V. — 4ª Geração',
       confession: 'Igreja Kimbanguista',
       country: 'Angola',
       city: 'Luanda',
@@ -25,23 +25,36 @@ window.APP_CONFIG = Object.assign(
       neighbourhood: 'Calemba 2',
       landmark: 'junto à PEP',
       address: 'Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola',
-      phone: '+244 999 999 999', // TODO: remplacer par le numéro officiel
-      email: 'contacto@temploarvoredavida.ao', // TODO: adresse officielle
-      leader: 'Papa Simon Kimbangu Kiangani',
+      phone: '931 089 204',
+      phones: ['931 089 204', '921 227 093', '948 226 809', '945 125 149'],
+      email: 'temploarvordavida@gmail.com',
+      leader: 'Papa Simão Kimbangu Kiangani',
       slogan: 'Bolingo · Mibéko · Misala',
+      verse: 'Apocalipse 22:14',
+      logo: 'assets/img/logo-templo-arvore-da-vida.png',
+      logoWebp: 'assets/img/logo-templo-arvore-da-vida.webp',
+      poster: 'assets/img/cartaz-oficial.jpg',
       // Langues proposées dans le sélecteur. Le portugais est la langue par défaut.
       languages: ['pt', 'fr', 'kg', 'ln']
     },
 
-    // Ofertas e dons — informations à compléter par la communauté.
-    // Chaque méthode s'affiche dans la section « Dons » de la vitrine.
+    // Programme hebdomadaire des cultes (source : cartaz officiel de l'église).
+    // Les codes de jour suivent la norme anglais (MON..SUN).
+    schedule: [
+      { jour: 'TUE', heure: 'Noite toda', titre: 'Noite da Intercessão' },
+      { jour: 'WED', heure: '09:00 – 12:00', titre: 'Dia das Mamã Muilu' },
+      { jour: 'THU', heure: '09:00 – 15:00', titre: 'Consulta Profética' },
+      { jour: 'FRI', heure: '16:00 – 18:00', titre: 'Culto de Combate Espiritual' },
+      { jour: 'SAT', heure: 'A definir', titre: 'Ensaios, reunião, preparativos' },
+      { jour: 'SUN', heure: '09:00 – 14:00', titre: 'Culto de Louvor e Adoração' }
+    ],
+
+    // Dons et offrandes : IBAN, Multicaixa et autres moyens seront renseignés
+    // manuellement après la finalisation du site. Laisser `methods` vide
+    // affiche simplement le message `donations.empty`.
     donations: {
       enabled: true,
-      methods: [
-        { label: 'Transferência bancária (IBAN)', value: 'AO00 0000 0000 0000 0000 0', note: 'A confirmar' }, // TODO
-        { label: 'Multicaixa Express', value: '+244 999 999 999', note: 'A confirmar' }, // TODO
-        { label: 'Dinheiro / presencial', value: 'Nos cultos, em Calemba 2', note: '' }
-      ]
+      methods: []
     },
 
     supabase: {

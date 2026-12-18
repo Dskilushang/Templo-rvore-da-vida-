@@ -25,7 +25,7 @@ const { translations, SUPPORTED_LANGS, t, setLanguage, Utils } = exports_;
 const CORE_KEYS = [
   'nav.home', 'nav.donations', 'about.title', 'about.lead', 'about.values',
   'contact.send', 'contact.success', 'admin.login', 'admin.saveLabel', 'admin.error',
-  'activities.empty', 'activities.days', 'donations.title', 'brand.sigle', 'hero.title'
+  'activities.empty', 'activities.days', 'donations.title', 'hero.verse', 'brand.sigle', 'hero.title'
 ];
 
 test('les 4 langues supportées sont disponibles (pt par défaut, fr, kg, ln)', () => {

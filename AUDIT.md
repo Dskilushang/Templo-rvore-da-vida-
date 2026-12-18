@@ -4,9 +4,10 @@
 
 ## 1. Vision du projet
 
-Site officiel de la communauté **Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)**,
+Site officiel de la communauté **Templo Árvore da Vida — 4ª Geração (T.A.V.)**,
 Igreja Kimbanguista, située à **Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda (Angola)**,
-sous la direction spirituelle du **Papa Simon Kimbangu Kiangani**.
+sous la direction spirituelle du **Papa Simão Kimbangu Kiangani**. Verset : Apocalipse 22:14.
+Contacts officiels : 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 · temploarvordavida@gmail.com.
 Lema : **Bolingo · Mibéko · Misala** (amour, commandements, œuvres).
 
 Quatre axes :
@@ -25,11 +26,16 @@ Quatre axes :
 - Nom corrigé : **« Templo Árvore da Vida »** (et non « Templo-rvore-da-vida- »).
 - Adresse réelle : **Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola**.
 - Suppression des mentions erronées (« Angola, Bolingo » : slogan kimbanguiste *Bolingo, Mibéko, Misala* — amour, commandements, œuvres — et non un lieu ; ajout du slogan dans les valeurs).
-- Nom du leader corrigé : **Papa Simon Kimbangu Kiangani**.
-- Sigle ajouté : **T.A.V. — Q.G.** (Templo Árvore da Vida — Quarta Geração).
+- Nom du leader : **Papa Simão Kimbangu Kiangani** (orthographe du cartaz officiel).
+- Nom et sigle officiels : **Templo Árvore da Vida — 4ª Geração (T.A.V.)**.
 - Slogan kimbanguiste **Bolingo · Mibéko · Misala** intégré aux valeurs (jamais comme lieu).
 - Langues : **PT par défaut + FR / Kikongo / Lingala** en option.
-- Section **Dons** ajoutée (IBAN, Multicaixa, offrandes — à compléter).
+- Section **Dons** ajoutée, moyens de paiement à renseigner manuellement plus tard.
+- **Logo officiel** (Apocalipse 22:14), **cartaz officiel** (programme + contacts) et
+  coordonnées réelles intégrés.
+- Programme des cultes officiel : mar. Noite da Intercessão (toute la nuit), mer. 9h–12h
+  Dia das Mamã Muilu, jeu. 9h–15h Consulta Profética, ven. 16h–18h Culto de Combate
+  Espiritual, sam. ensaios/reunião/preparativos, dim. 9h–14h Culto de Louvor e Adoração.
 - Admin : **CRUD complet** (membres, activités, rapports, annonces) + magasin démo local persistant.
 - Contenus réécrits en portugais naturel (langue du public) et traduits en français.
 - SEO : `<title>`, meta description, Open Graph, `lang` dynamique, favicon SVG.
@@ -65,7 +71,7 @@ Quatre axes :
 ## 3. Reste à faire
 
 - Faire valider les traductions kikongo et lingala par la communauté.
-- Remplacer téléphone, email, IBAN et numéro Multicaixa provisoires dans `config.js`.
+- Renseigner les moyens de dons (IBAN, Multicaixa…) dans `config.js` → `donations.methods`.
 - Le projet Supabase `templo-arvore-da-vida` est **en pause (INACTIVE)** : le restaurer
   depuis le tableau de bord Supabase, puis exécuter `001_init.sql` et créer un compte admin.
 - Ajouter une vraie galerie photos (Supabase Storage).

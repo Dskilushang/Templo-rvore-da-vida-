@@ -873,3 +873,36 @@ a.ci-value:hover { color: var(--green-700); text-decoration: underline; }
 
 .cell-nom, .cell-titre { font-weight: 500; }
 .cell-departement, .cell-heure { color: var(--muted); font-size: 13px; }
+
+
+/* Logo officiel */
+.brand-mark img { border-radius: 50%; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+.hero-card-tree { display: flex; justify-content: center; margin-bottom: 10px; }
+.hero-logo {
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  background: #fff;
+}
+.hero-card { padding: 30px 26px; }
+.hero-card-quote { font-size: 26px; letter-spacing: 0.02em; }
+
+/* Cartaz officiel */
+.poster { margin: 34px 0 0; }
+.poster img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+}
+
+/* Téléphones */
+.phone-link { text-decoration: none; color: var(--ink); font-weight: 600; }
+.phone-link:hover { color: var(--green-700); text-decoration: underline; }
+.phone-sep { color: var(--muted); }
+.contact-info .ci-value { line-height: 1.8; }
+
+@media (max-width: 520px) {
+  .brand-sigle { letter-spacing: 0.08em; }
+  .hero-logo { width: 230px; height: auto; }
+}

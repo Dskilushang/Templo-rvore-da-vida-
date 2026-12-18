@@ -15,7 +15,7 @@ const translations = {
       highlight: 'Árvore',
       suffix: 'da Vida',
       tagline: 'Igreja Kimbanguista · Calemba 2, Luanda',
-      sigle: 'T.A.V. — Q.G.'
+      sigle: 'T.A.V. — 4ª Geração'
     },
     nav: {
       home: 'Início',
@@ -39,10 +39,11 @@ const translations = {
       badge: 'Igreja Kimbanguista em Angola',
       title: 'Um lugar de fé, partilha e crescimento espiritual',
       subtitle:
-        'Bem-vindo ao Templo Árvore da Vida, em Calemba 2, junto à PEP — uma comunidade viva que caminha sob a direção do Papa Simon Kimbangu Kiangani.',
+        'Bem-vindo ao Templo Árvore da Vida, em Calemba 2, junto à PEP — uma comunidade viva que caminha sob a direção do Papa Simão Kimbangu Kiangani.',
       ctaPrimary: 'Descobrir a igreja',
       ctaSecondary: 'Ver actividades',
-      locationLabel: 'Onde estamos'
+      locationLabel: 'Onde estamos',
+      verse: 'Apocalipse 22:14'
     },
     about: {
       title: 'Sobre nós',
@@ -50,7 +51,7 @@ const translations = {
         'O Templo Árvore da Vida é uma comunidade da Igreja Kimbanguista em Angola, reunida em Calemba 2, junto à PEP, no município do Kilamba Kiaxi, em Luanda.',
       historyTitle: 'A nossa história',
       history:
-        'A Igreja Kimbanguista nasceu do ministério do profeta Simão Kimbangu, em Nkamba, e está presente em Angola há décadas. O Templo Árvore da Vida é uma das comunidades que vivem esta fé em Luanda, em comunhão com a Igreja e sob a direção espiritual do Papa Simon Kimbangu Kiangani.',
+        'A Igreja Kimbanguista nasceu do ministério do profeta Simão Kimbangu, em Nkamba, e está presente em Angola há décadas. O Templo Árvore da Vida é uma das comunidades que vivem esta fé em Luanda, em comunhão com a Igreja e sob a direção espiritual do Papa Simão Kimbangu Kiangani.',
       valuesTitle: 'Os nossos valores',
       values: [
         { title: 'Bolingo — Amor', text: 'Acolher cada pessoa com o cuidado e a ternura do Evangelho.' },
@@ -59,9 +60,9 @@ const translations = {
       ],
       identityTitle: 'A nossa identidade',
       identity: [
-        { label: 'Nome', value: 'Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)' },
+        { label: 'Nome', value: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)' },
         { label: 'Confissão', value: 'Igreja Kimbanguista' },
-        { label: 'Direcção espiritual', value: 'Papa Simon Kimbangu Kiangani' },
+        { label: 'Direcção espiritual', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Localização', value: 'Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda' },
         { label: 'País', value: 'Angola' },
         { label: 'Lema', value: 'Bolingo · Mibéko · Misala' }
@@ -171,7 +172,7 @@ const translations = {
       highlight: 'Árvore',
       suffix: 'de la Vie',
       tagline: 'Église kimbanguiste · Calemba 2, Luanda',
-      sigle: 'T.A.V. — Q.G.'
+      sigle: 'T.A.V. — 4ª Geração'
     },
     nav: {
       home: 'Accueil',
@@ -195,10 +196,11 @@ const translations = {
       badge: 'Église kimbanguiste en Angola',
       title: 'Un lieu de foi, de partage et de croissance spirituelle',
       subtitle:
-        'Bienvenue au Templo Árvore da Vida, à Calemba 2, près de la PEP — une communauté vivante qui marche sous la direction du Papa Simon Kimbangu Kiangani.',
+        'Bienvenue au Templo Árvore da Vida, à Calemba 2, près de la PEP — une communauté vivante qui marche sous la direction du Papa Simão Kimbangu Kiangani.',
       ctaPrimary: 'Découvrir l\'église',
       ctaSecondary: 'Voir les activités',
-      locationLabel: 'Où nous trouver'
+      locationLabel: 'Où nous trouver',
+      verse: 'Apocalypse 22:14'
     },
     about: {
       title: 'À propos',
@@ -206,7 +208,7 @@ const translations = {
         'Le Templo Árvore da Vida est une communauté de l\'Église kimbanguiste en Angola, réunie à Calemba 2, près de la PEP, dans la municipalité de Kilamba Kiaxi, à Luanda.',
       historyTitle: 'Notre histoire',
       history:
-        'L\'Église kimbanguiste est née du ministère du prophète Simão Kimbangu, à Nkamba, et est présente en Angola depuis des décennies. Le Templo Árvore da Vida est l\'une des communautés qui vivent cette foi à Luanda, en communion avec l\'Église et sous la direction spirituelle du Papa Simon Kimbangu Kiangani.',
+        'L\'Église kimbanguiste est née du ministère du prophète Simão Kimbangu, à Nkamba, et est présente en Angola depuis des décennies. Le Templo Árvore da Vida est l\'une des communautés qui vivent cette foi à Luanda, en communion avec l\'Église et sous la direction spirituelle du Papa Simão Kimbangu Kiangani.',
       valuesTitle: 'Nos valeurs',
       values: [
         { title: 'Bolingo — Amour', text: 'Accueillir chaque personne avec la sollicitude et la tendresse de l\'Évangile.' },
@@ -215,9 +217,9 @@ const translations = {
       ],
       identityTitle: 'Notre identité',
       identity: [
-        { label: 'Nom', value: 'Templo Árvore da Vida — Quatrième Génération (T.A.V. — Q.G.)' },
+        { label: 'Nom', value: 'Templo Árvore da Vida — 4ª Génération (T.A.V.)' },
         { label: 'Confession', value: 'Église kimbanguiste' },
-        { label: 'Direction spirituelle', value: 'Papa Simon Kimbangu Kiangani' },
+        { label: 'Direction spirituelle', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Localisation', value: 'Calemba 2, près de la PEP — Kilamba Kiaxi, Luanda' },
         { label: 'Pays', value: 'Angola' },
         { label: 'Devise', value: 'Bolingo · Mibéko · Misala' }
@@ -330,7 +332,7 @@ const translations = {
       highlight: 'Árvore',
       suffix: 'da Vida',
       tagline: 'Nzo ya Nzambi · Calemba 2, Luanda',
-      sigle: 'T.A.V. — Q.G.'
+      sigle: 'T.A.V. — 4ª Geração'
     },
     nav: {
       home: 'Kutanga',
@@ -354,10 +356,11 @@ const translations = {
       badge: 'Nzo ya Nzambi Kimbanguiste — Angola',
       title: 'Kisika kia lukwikilu, kia kukabana mpi kia kulunda moyo',
       subtitle:
-        'Mbote! Wiza mbote na Templo Árvore da Vida, ku Calemba 2, pene na PEP — nzo ya Nzambi kia bantu ya moyo, ke kwenda na lutwadisu lua Papa Simon Kimbangu Kiangani.',
+        'Mbote! Wiza mbote na Templo Árvore da Vida, ku Calemba 2, pene na PEP — nzo ya Nzambi kia bantu ya moyo, ke kwenda na lutwadisu lua Papa Simão Kimbangu Kiangani.',
       ctaPrimary: 'Zaba nzo ya Nzambi',
       ctaSecondary: 'Tala misala',
-      locationLabel: 'Kwisina beto'
+      locationLabel: 'Kwisina beto',
+      verse: 'Apocalipse 22:14'
     },
     about: {
       title: 'Mambu ma beto',
@@ -365,7 +368,7 @@ const translations = {
         'Templo Árvore da Vida ke nzo ya Nzambi Kimbanguiste na Angola, ke vukana ku Calemba 2, pene na PEP, mu Kilamba Kiaxi, Luanda.',
       historyTitle: 'Mambu ma ntama',
       history:
-        'Nzo ya Nzambi Kimbanguiste kubutukidi mu kisalu kia profeta Simão Kimbangu, ku Nkamba, mpi kele na Angola bamvula mingi. Templo Árvore da Vida ke nzo ya Nzambi mosi ya bantu ke zingila lukwikilu lua mu Luanda, mu kimvuka kia Nzo ya Nzambi mpi na lutwadisu lua Papa Simon Kimbangu Kiangani.',
+        'Nzo ya Nzambi Kimbanguiste kubutukidi mu kisalu kia profeta Simão Kimbangu, ku Nkamba, mpi kele na Angola bamvula mingi. Templo Árvore da Vida ke nzo ya Nzambi mosi ya bantu ke zingila lukwikilu lua mu Luanda, mu kimvuka kia Nzo ya Nzambi mpi na lutwadisu lua Papa Simão Kimbangu Kiangani.',
       valuesTitle: 'Mpila zeto',
       values: [
         { title: 'Bolingo — Zola', text: 'Kubaka bantu yonso na zola mpi na mbotama ya Evanzelo.' },
@@ -374,9 +377,9 @@ const translations = {
       ],
       identityTitle: 'Kizina kieto',
       identity: [
-        { label: 'Nkumbu', value: 'Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)' },
+        { label: 'Nkumbu', value: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)' },
         { label: 'Lukwikilu', value: 'Nzo ya Nzambi Kimbanguiste' },
-        { label: 'Lutwadisu lua moyo', value: 'Papa Simon Kimbangu Kiangani' },
+        { label: 'Lutwadisu lua moyo', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Kisika', value: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda' },
         { label: 'Nsi', value: 'Angola' },
         { label: 'Lema', value: 'Bolingo · Mibéko · Misala' }
@@ -489,7 +492,7 @@ const translations = {
       highlight: 'Árvore',
       suffix: 'da Vida',
       tagline: 'Ndako ya Nzambi · Calemba 2, Luanda',
-      sigle: 'T.A.V. — Q.G.'
+      sigle: 'T.A.V. — 4ª Geração'
     },
     nav: {
       home: 'Ebandeli',
@@ -513,10 +516,11 @@ const translations = {
       badge: 'Ndako ya Nzambi Kimbanguiste — Angola',
       title: 'Esika ya bondimi, ya kokabola mpe ya kokola na molimo',
       subtitle:
-        'Boyei malamu na Templo Árvore da Vida, na Calemba 2, pene na PEP — ndako ya Nzambi ya bato ya bomoyi, oyo ezali kokenda na bokambi ya Papa Simon Kimbangu Kiangani.',
+        'Boyei malamu na Templo Árvore da Vida, na Calemba 2, pene na PEP — ndako ya Nzambi ya bato ya bomoyi, oyo ezali kokenda na bokambi ya Papa Simão Kimbangu Kiangani.',
       ctaPrimary: 'Yeba ndako ya Nzambi',
       ctaSecondary: 'Tala makita',
-      locationLabel: 'Esika biso tozali'
+      locationLabel: 'Esika biso tozali',
+      verse: 'Apocalipse 22:14'
     },
     about: {
       title: 'Na biso',
@@ -524,7 +528,7 @@ const translations = {
         'Templo Árvore da Vida ezali ndako ya Nzambi Kimbanguiste na Angola, esangani na Calemba 2, pene na PEP, na Kilamba Kiaxi, Luanda.',
       historyTitle: 'Lisolo na biso',
       history:
-        'Ndako ya Nzambi Kimbanguiste ebotamaki na mosala ya profeta Simão Kimbangu, na Nkamba, mpe ezali na Angola bambula mingi. Templo Árvore da Vida ezali ndako ya Nzambi moko ya bato oyo bazali kozinga bondimi na Luanda, na boyokani ya Ndako ya Nzambi mpe na bokambi ya molimo ya Papa Simon Kimbangu Kiangani.',
+        'Ndako ya Nzambi Kimbanguiste ebotamaki na mosala ya profeta Simão Kimbangu, na Nkamba, mpe ezali na Angola bambula mingi. Templo Árvore da Vida ezali ndako ya Nzambi moko ya bato oyo bazali kozinga bondimi na Luanda, na boyokani ya Ndako ya Nzambi mpe na bokambi ya molimo ya Papa Simão Kimbangu Kiangani.',
       valuesTitle: 'Mikano na biso',
       values: [
         { title: 'Bolingo — Bolingo', text: 'Koyamba bato nyonso na bolingo mpe na boboto ya Evanzelo.' },
@@ -533,9 +537,9 @@ const translations = {
       ],
       identityTitle: 'Nkombo na biso',
       identity: [
-        { label: 'Nkombo', value: 'Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)' },
+        { label: 'Nkombo', value: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)' },
         { label: 'Bondimi', value: 'Ndako ya Nzambi Kimbanguiste' },
-        { label: 'Bokambi ya molimo', value: 'Papa Simon Kimbangu Kiangani' },
+        { label: 'Bokambi ya molimo', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Esika', value: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda' },
         { label: 'Mboka', value: 'Angola' },
         { label: 'Lema', value: 'Bolingo · Mibéko · Misala' }

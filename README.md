@@ -1,12 +1,14 @@
 # Templo Árvore da Vida
 
-**Templo Árvore da Vida — Quarta Geração (T.A.V. — Q.G.)**
+**Templo Árvore da Vida — 4ª Geração (T.A.V.)**
 **Igreja Kimbanguista — Calemba 2, junto à PEP · Kilamba Kiaxi · Luanda · Angola**
-*Lema : Bolingo · Mibéko · Misala*
+*Lema : Bolingo · Mibéko · Misala · Versículo : Apocalipse 22:14*
+
+**Contactos :** 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 · temploarvordavida@gmail.com
 
 Site officiel (vitrine publique) et espace d'administration du Templo Árvore da Vida,
 communauté de l'Église kimbanguiste en Angola, sous la direction spirituelle du
-Papa Simon Kimbangu Kiangani.
+Papa Simão Kimbangu Kiangani.
 
 Site en ligne : <https://templo-arvore-da-vida.vercel.app> *(domaine recommandé, sans accent)*
 
@@ -23,8 +25,8 @@ un outil de gestion simple au service de la vie de l'église :
 2. **Espace d'administration protégé (CRUD complet)** — créer, modifier et supprimer les
    membres, les activités, les rapports et les annonces stockés dans Supabase, via une
    authentification Supabase Auth.
-3. **Dons et offrandes** — section dédiée présentant les moyens de contribuer (configurables
-   dans `config.js`).
+3. **Dons et offrandes** — section dédiée (les moyens de paiement — IBAN, Multicaixa —
+   seront renseignés manuellement dans `config.js` après la finalisation du site).
 4. **Médias** — galerie évolutive (emplacements illustrés, prêts pour Supabase Storage).
 
 **Langues :** le **portugais** est la langue par défaut ; le **français**, le **kikongo** et le
@@ -62,7 +64,10 @@ Les traductions kikongo et lingala sont des premières versions à valider par l
 ├── site.js                 # Logique de la vitrine
 ├── admin.js                # Logique de l'administration (auth, dashboard, CRUD)
 ├── assets/
-│   ├── favicon.svg
+│   ├── img/
+│   │   ├── logo-templo-arvore-da-vida.png / .webp   # logotype officiel
+│   │   ├── cartaz-oficial.jpg                        # cartaz officiel (programme + contacts)
+│   │   └── favicon-128.png
 │   └── vendor/supabase-2.120.1.js
 ├── supabase/migrations/
 │   └── 001_init.sql        # Schéma des tables + politiques RLS + seed
@@ -185,7 +190,8 @@ npm test
 
 ## Feuille de route
 
-- [x] Identité corrigée (« Árvore »), sigle T.A.V. — Q.G., adresse Calemba 2 / PEP
+- [x] Identité corrigée (« Árvore »), sigle T.A.V. — 4ª Geração, adresse Calemba 2 / PEP
+- [x] Logo officiel, cartaz officiel, coordonnées et programme des cultes réels intégrés
 - [x] Langues : PT par défaut + FR / Kikongo / Lingala en option
 - [x] Vitrine publique responsive et accessible + espace admin protégé
 - [x] CRUD admin complet (membres, activités, rapports, annonces) avec mode démo persistant
@@ -193,7 +199,7 @@ npm test
 - [x] Sécurité : Supabase Auth, RLS, échappement XSS, honeypot
 - [x] Tests unitaires et de fumée, script de vérification des liens
 - [ ] Faire valider les traductions kikongo et lingala par la communauté
-- [ ] Remplacer les coordonnées provisoires (téléphone, email, IBAN, Multicaixa) par les valeurs officielles
+- [ ] Renseigner les moyens de dons (IBAN, Multicaixa…) dans `config.js` → `donations.methods` (actuellement vide, à faire manuellement après finitions)
 - [ ] Ajouter une vraie galerie photos (Supabase Storage)
 - [ ] Ajouter des tests E2E (Playwright) et une CI GitHub Actions
 - [ ] Ajouter une licence (MIT ou autre)

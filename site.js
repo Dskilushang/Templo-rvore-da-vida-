@@ -84,10 +84,15 @@
     var contactAddress = Utils.$('#contact-address');
     if (contactAddress) contactAddress.textContent = address;
 
-    var phone = Utils.$('#contact-phone');
-    if (phone && church.phone) {
-      phone.textContent = church.phone;
-      phone.setAttribute('href', 'tel:' + church.phone.replace(/\s+/g, ''));
+    var phonesEl = Utils.$('#contact-phones');
+    if (phonesEl) {
+      var phones = Array.isArray(church.phones) && church.phones.length
+        ? church.phones
+        : (church.phone ? [church.phone] : []);
+      phonesEl.innerHTML = phones.map(function (phone) {
+        var digits = String(phone).replace(/\s+/g, '');
+        return '<a class="phone-link" href="tel:' + esc(digits) + '">' + esc(phone) + '</a>';
+      }).join('<span class="phone-sep" aria-hidden="true"> · </span>');
     }
     var mail = Utils.$('#contact-email-link');
     if (mail && church.email) {
@@ -126,7 +131,7 @@
     mount.innerHTML = '<p class="empty">' + esc(t('admin.loading')) + '</p>';
 
     var res = await DataService.select('activites');
-    var rows = res.data || [];
+    var rows = (res.fallback && Array.isArray(cfg.schedule)) ? cfg.schedule : (res.data || []);
     if (!rows.length) {
       mount.innerHTML = '<p class="empty">' + esc(t('activities.empty')) + '</p>';
       return;
