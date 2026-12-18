@@ -1,0 +1,340 @@
+// i18n.js — dictionnaire bilingue portugais / français.
+// Le portugais est la langue principale (Angola), le français est la
+// langue secondaire. Toute chaîne affichée à l'utilisateur doit passer
+// par `t()` ou par une des entrées ci-dessous.
+
+const translations = {
+  pt: {
+    meta: {
+      description:
+        'Templo Árvore da Vida — Igreja Kimbanguista em Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda, Angola. Fé, partilha e crescimento espiritual.'
+    },
+    brand: {
+      name: 'Templo',
+      highlight: 'Árvore',
+      suffix: 'da Vida',
+      tagline: 'Igreja Kimbanguista · Calemba 2, Luanda'
+    },
+    nav: {
+      home: 'Início',
+      about: 'Sobre nós',
+      activities: 'Actividades',
+      announcements: 'Anúncios',
+      departments: 'Departamentos',
+      gallery: 'Galeria',
+      contact: 'Contacto',
+      dashboard: 'Painel',
+      members: 'Membros',
+      reports: 'Relatórios',
+      settings: 'Configurações',
+      logout: 'Sair',
+      admin: 'Área reservada',
+      memberArea: 'Área do membro'
+    },
+    hero: {
+      badge: 'Igreja Kimbanguista em Angola',
+      title: 'Um lugar de fé, partilha e crescimento espiritual',
+      subtitle:
+        'Bem-vindo ao Templo Árvore da Vida, em Calemba 2, junto à PEP — uma comunidade viva que caminha sob a direção do Papa Simon Kimbangu Kiangani.',
+      ctaPrimary: 'Descobrir a igreja',
+      ctaSecondary: 'Ver actividades',
+      locationLabel: 'Onde estamos'
+    },
+    about: {
+      title: 'Sobre nós',
+      lead:
+        'O Templo Árvore da Vida é uma comunidade da Igreja Kimbanguista em Angola, reunida em Calemba 2, junto à PEP, no município do Kilamba Kiaxi, em Luanda.',
+      historyTitle: 'A nossa história',
+      history:
+        'A Igreja Kimbanguista nasceu do ministério do profeta Simão Kimbangu, em Nkamba, e está presente em Angola há décadas. O Templo Árvore da Vida é uma das comunidades que vivem esta fé em Luanda, em comunhão com a Igreja e sob a direção espiritual do Papa Simon Kimbangu Kiangani.',
+      valuesTitle: 'Os nossos valores',
+      values: [
+        { title: 'Bolingo — Amor', text: 'Acolher cada pessoa com o cuidado e a ternura do Evangelho.' },
+        { title: 'Mibéko — Mandamentos', text: 'Caminhar juntos na fidelidade aos mandamentos de Deus.' },
+        { title: 'Misala — Obras', text: 'Servir a comunidade com obras concretas de fé e solidariedade.' }
+      ],
+      identityTitle: 'A nossa identidade',
+      identity: [
+        { label: 'Confissão', value: 'Igreja Kimbanguista' },
+        { label: 'Direcção espiritual', value: 'Papa Simon Kimbangu Kiangani' },
+        { label: 'Localização', value: 'Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda' },
+        { label: 'País', value: 'Angola' },
+        { label: 'Línguas', value: 'Português e Francês' }
+      ]
+    },
+    activities: {
+      title: 'Actividades e horários',
+      subtitle: 'Encontros regulares da nossa comunidade.',
+      empty: 'Nenhuma actividade publicada de momento.',
+      days: {
+        MON: 'Segunda',
+        TUE: 'Terça',
+        WED: 'Quarta',
+        THU: 'Quinta',
+        FRI: 'Sexta',
+        SAT: 'Sábado',
+        SUN: 'Domingo',
+        MER: 'Quarta',
+        JEU: 'Quinta',
+        VEN: 'Sexta',
+        DIM: 'Domingo'
+      }
+    },
+    announcements: {
+      title: 'Anúncios',
+      subtitle: 'As últimas novidades da comunidade.',
+      empty: 'Nenhum anúncio publicado de momento.'
+    },
+    departments: {
+      title: 'Departamentos',
+      subtitle: 'Os ministérios que animam a vida da igreja.',
+      empty: 'Nenhum departamento registado de momento.'
+    },
+    gallery: {
+      title: 'Galeria',
+      subtitle: 'Momentos da nossa comunidade.',
+      items: [
+        { title: 'Culto de louvor e adoração', text: 'Celebração com coral e orquestra.' },
+        { title: 'Acção social', text: 'Distribuição de alimentos aos mais necessitados.' },
+        { title: 'Retiro espiritual', text: 'Fim de semana de oração e meditação.' },
+        { title: 'Conferência bíblica', text: 'Ensino sobre as profecias.' }
+      ]
+    },
+    contact: {
+      title: 'Contacto',
+      subtitle: 'Fale connosco ou visite-nos em Calemba 2.',
+      nom: 'O seu nome',
+      email: 'O seu email',
+      message: 'A sua mensagem',
+      send: 'Enviar mensagem',
+      sending: 'A enviar…',
+      address: 'Endereço',
+      phone: 'Telefone',
+      emailLabel: 'Email',
+      success: 'A sua mensagem foi enviada com sucesso. Responderemos em breve.',
+      error: 'Ocorreu um erro ao enviar. Tente novamente.'
+    },
+    footer: {
+      rights: 'Todos os direitos reservados.',
+      madeWith: 'Comunidade viva, ao serviço de Calemba 2.'
+    },
+    admin: {
+      loginTitle: 'Área reservada',
+      loginSubtitle: 'Entre com as suas credenciais de administrador.',
+      email: 'Email',
+      password: 'Palavra-passe',
+      login: 'Entrar',
+      loggingIn: 'A entrar…',
+      invalid: 'Credenciais inválidas. Tente novamente.',
+      backToSite: 'Voltar ao site',
+      dashboardTitle: 'Painel',
+      welcome: 'Bem-vindo',
+      stats: {
+        members: 'Membros totais',
+        activities: 'Actividades este mês',
+        reports: 'Relatórios em espera',
+        announcements: 'Anúncios activos'
+      },
+      nextActivities: 'Próximas actividades',
+      recentReports: 'Relatórios recentes',
+      membersTitle: 'Membros',
+      reportsTitle: 'Relatórios',
+      announcementsTitle: 'Anúncios',
+      loading: 'A carregar…',
+      empty: 'Sem dados.',
+      notConfigured: 'Supabase não está configurado.',
+      error: 'Erro ao carregar os dados. Tente novamente.',
+      logoutConfirm: 'Deseja terminar sessão?',
+      demoMode: 'Modo demonstração — dados locais, sem ligação ao Supabase.',
+      accessDenied: 'É necessário iniciar sessão para aceder a esta área.'
+    }
+  },
+
+  fr: {
+    meta: {
+      description:
+        'Templo Árvore da Vida — Église kimbanguiste à Calemba 2, près de la PEP, Kilamba Kiaxi, Luanda, Angola. Foi, partage et croissance spirituelle.'
+    },
+    brand: {
+      name: 'Templo',
+      highlight: 'Árvore',
+      suffix: 'de la Vie',
+      tagline: 'Église kimbanguiste · Calemba 2, Luanda'
+    },
+    nav: {
+      home: 'Accueil',
+      about: 'À propos',
+      activities: 'Activités',
+      announcements: 'Annonces',
+      departments: 'Départements',
+      gallery: 'Galerie',
+      contact: 'Contact',
+      dashboard: 'Tableau de bord',
+      members: 'Membres',
+      reports: 'Rapports',
+      settings: 'Paramètres',
+      logout: 'Déconnexion',
+      admin: 'Espace réservé',
+      memberArea: 'Espace membre'
+    },
+    hero: {
+      badge: 'Église kimbanguiste en Angola',
+      title: 'Un lieu de foi, de partage et de croissance spirituelle',
+      subtitle:
+        'Bienvenue au Templo Árvore da Vida, à Calemba 2, près de la PEP — une communauté vivante qui marche sous la direction du Papa Simon Kimbangu Kiangani.',
+      ctaPrimary: 'Découvrir l\'église',
+      ctaSecondary: 'Voir les activités',
+      locationLabel: 'Où nous trouver'
+    },
+    about: {
+      title: 'À propos',
+      lead:
+        'Le Templo Árvore da Vida est une communauté de l\'Église kimbanguiste en Angola, réunie à Calemba 2, près de la PEP, dans la municipalité de Kilamba Kiaxi, à Luanda.',
+      historyTitle: 'Notre histoire',
+      history:
+        'L\'Église kimbanguiste est née du ministère du prophète Simão Kimbangu, à Nkamba, et est présente en Angola depuis des décennies. Le Templo Árvore da Vida est l\'une des communautés qui vivent cette foi à Luanda, en communion avec l\'Église et sous la direction spirituelle du Papa Simon Kimbangu Kiangani.',
+      valuesTitle: 'Nos valeurs',
+      values: [
+        { title: 'Bolingo — Amour', text: 'Accueillir chaque personne avec la sollicitude et la tendresse de l\'Évangile.' },
+        { title: 'Mibéko — Commandements', text: 'Marcher ensemble dans la fidélité aux commandements de Dieu.' },
+        { title: 'Misala — Œuvres', text: 'Servir la communauté par des œuvres concrètes de foi et de solidarité.' }
+      ],
+      identityTitle: 'Notre identité',
+      identity: [
+        { label: 'Confession', value: 'Église kimbanguiste' },
+        { label: 'Direction spirituelle', value: 'Papa Simon Kimbangu Kiangani' },
+        { label: 'Localisation', value: 'Calemba 2, près de la PEP — Kilamba Kiaxi, Luanda' },
+        { label: 'Pays', value: 'Angola' },
+        { label: 'Langues', value: 'Portugais et français' }
+      ]
+    },
+    activities: {
+      title: 'Activités et horaires',
+      subtitle: 'Les rencontres régulières de notre communauté.',
+      empty: 'Aucune activité publiée pour le moment.',
+      days: {
+        MON: 'Lundi',
+        TUE: 'Mardi',
+        WED: 'Mercredi',
+        THU: 'Jeudi',
+        FRI: 'Vendredi',
+        SAT: 'Samedi',
+        SUN: 'Dimanche',
+        MER: 'Mercredi',
+        JEU: 'Jeudi',
+        VEN: 'Vendredi',
+        DIM: 'Dimanche'
+      }
+    },
+    announcements: {
+      title: 'Annonces',
+      subtitle: 'Les dernières nouvelles de la communauté.',
+      empty: 'Aucune annonce publiée pour le moment.'
+    },
+    departments: {
+      title: 'Départements',
+      subtitle: 'Les ministères qui animent la vie de l\'église.',
+      empty: 'Aucun département enregistré pour le moment.'
+    },
+    gallery: {
+      title: 'Galerie',
+      subtitle: 'Des moments de notre communauté.',
+      items: [
+        { title: 'Culte de louange et d\'adoration', text: 'Célébration avec chorale et orchestre.' },
+        { title: 'Action sociale', text: 'Distribution de nourriture aux plus démunis.' },
+        { title: 'Retraite spirituelle', text: 'Week-end de prière et de méditation.' },
+        { title: 'Conférence biblique', text: 'Enseignement sur les prophéties.' }
+      ]
+    },
+    contact: {
+      title: 'Contact',
+      subtitle: 'Parlez-nous ou venez nous voir à Calemba 2.',
+      nom: 'Votre nom',
+      email: 'Votre email',
+      message: 'Votre message',
+      send: 'Envoyer le message',
+      sending: 'Envoi en cours…',
+      address: 'Adresse',
+      phone: 'Téléphone',
+      emailLabel: 'Email',
+      success: 'Votre message a été envoyé avec succès. Nous vous répondrons bientôt.',
+      error: 'Une erreur est survenue lors de l\'envoi. Veuillez réessayer.'
+    },
+    footer: {
+      rights: 'Tous droits réservés.',
+      madeWith: 'Une communauté vivante, au service de Calemba 2.'
+    },
+    admin: {
+      loginTitle: 'Espace réservé',
+      loginSubtitle: 'Connectez-vous avec vos identifiants administrateur.',
+      email: 'Email',
+      password: 'Mot de passe',
+      login: 'Se connecter',
+      loggingIn: 'Connexion…',
+      invalid: 'Identifiants invalides. Veuillez réessayer.',
+      backToSite: 'Retour au site',
+      dashboardTitle: 'Tableau de bord',
+      welcome: 'Bienvenue',
+      stats: {
+        members: 'Membres totaux',
+        activities: 'Activités ce mois',
+        reports: 'Rapports en attente',
+        announcements: 'Annonces actives'
+      },
+      nextActivities: 'Prochaines activités',
+      recentReports: 'Rapports récents',
+      membersTitle: 'Membres',
+      reportsTitle: 'Rapports',
+      announcementsTitle: 'Annonces',
+      loading: 'Chargement…',
+      empty: 'Aucune donnée.',
+      notConfigured: 'Supabase n\'est pas configuré.',
+      error: 'Erreur lors du chargement des données. Veuillez réessayer.',
+      logoutConfirm: 'Voulez-vous vraiment vous déconnecter ?',
+      demoMode: 'Mode démonstration — données locales, sans connexion à Supabase.',
+      accessDenied: 'Vous devez vous connecter pour accéder à cet espace.'
+    }
+  }
+};
+
+let currentLang = 'pt';
+
+function getSavedLang() {
+  try {
+    var saved = localStorage.getItem('preferredLanguage');
+    return saved && translations[saved] ? saved : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function setLanguage(lang, options) {
+  if (!translations[lang]) return;
+  currentLang = lang;
+  try {
+    localStorage.setItem('preferredLanguage', lang);
+  } catch (e) { /* stockage indisponible */ }
+  if (typeof window !== 'undefined' && typeof window.onLanguageChange === 'function') {
+    window.onLanguageChange(lang);
+  }
+  if (!options || options.silent !== true) {
+    // compatibilité : si une page expose un rendu, le rafraîchir
+    if (typeof window !== 'undefined' && typeof window.refreshContent === 'function') {
+      window.refreshContent();
+    }
+  }
+}
+
+function t(key) {
+  var parts = String(key).split('.');
+  var node = translations[currentLang];
+  for (var i = 0; i < parts.length; i++) {
+    if (node && node[parts[i]] !== undefined) node = node[parts[i]];
+    else return key;
+  }
+  return node;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { translations, t, setLanguage };
+}

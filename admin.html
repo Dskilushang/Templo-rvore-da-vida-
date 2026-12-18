@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área reservada — Templo Árvore da Vida</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Espace d'administration du Templo Árvore da Vida — Igreja Kimbanguista, Calemba 2, Luanda.">
+  <meta name="theme-color" content="#123a2e">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">Saltar para o conteúdo</a>
+
+  <!-- VUE CHARGEMENT -->
+  <div class="admin-view" id="view-loading">
+    <div class="spinner" role="status" aria-live="polite">
+      <span></span><span></span><span></span>
+      <p data-i18n="admin.loading">A carregar…</p>
+    </div>
+  </div>
+
+  <!-- VUE CONNEXION -->
+  <div class="admin-view" id="view-login" hidden>
+    <section class="login-shell">
+      <div class="login-card">
+        <div class="brand brand-center">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" role="img" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#123a2e"/>
+              <path d="M24 9v30M24 20c-4-6-10-7-14-7 1 6 6 10 14 10M24 20c4-6 10-7 14-7-1 6-6 10-14 10M24 28c-3-4-8-5-11-5 1 4 5 7 11 7M24 28c3-4 8-5 11-5-1 4-5 7-11 7" stroke="#e3b448" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Templo</strong> <em>Árvore</em> <span>da Vida</span>
+          </span>
+        </div>
+
+        <h1 class="login-title" data-i18n="admin.loginTitle">Área reservada</h1>
+        <p class="login-subtitle" data-i18n="admin.loginSubtitle">Entre com as suas credenciais de administrador.</p>
+
+        <div class="lang-switch lang-switch-center" role="group" aria-label="Idioma / Langue">
+          <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="field">
+            <label for="login-email" data-i18n="admin.email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="login-password" data-i18n="admin.password">Palavra-passe</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="login-submit" data-i18n="admin.login">Entrar</button>
+          <p class="form-message" id="login-message" hidden></p>
+        </form>
+
+        <p class="demo-hint" id="demo-hint" hidden data-i18n="admin.demoMode">Modo demonstração — dados locais, sem ligação ao Supabase.</p>
+        <p class="login-back"><a href="index.html" data-i18n="admin.backToSite">Voltar ao site</a></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- VUE APPLICATION -->
+  <div class="admin-view" id="view-app" hidden>
+    <div class="admin-shell">
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="Menu de administração">
+        <a class="brand brand-sidebar" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="36" height="36" role="img" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#0d2b22"/>
+              <path d="M24 9v30M24 20c-4-6-10-7-14-7 1 6 6 10 14 10M24 20c4-6 10-7 14-7-1 6-6 10-14 10M24 28c-3-4-8-5-11-5 1 4 5 7 11 7M24 28c3-4 8-5 11-5-1 4-5 7-11 7" stroke="#e3b448" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            </svg>
+          </span>
+          <span class="brand-text"><strong>Templo</strong> <em>Árvore</em> <span>da Vida</span></span>
+        </a>
+
+        <nav class="admin-nav" aria-label="Secções">
+          <button type="button" class="admin-nav-item active" data-page="dashboard">
+            <span aria-hidden="true">▦</span> <span data-i18n="nav.dashboard">Painel</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-page="membres">
+            <span aria-hidden="true">☺</span> <span data-i18n="nav.members">Membros</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-page="rapports">
+            <span aria-hidden="true">▤</span> <span data-i18n="nav.reports">Relatórios</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-page="annonces">
+            <span aria-hidden="true">◉</span> <span data-i18n="nav.announcements">Anúncios</span>
+          </button>
+        </nav>
+
+        <div class="admin-sidebar-foot">
+          <div class="lang-switch" role="group" aria-label="Idioma / Langue">
+            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          </div>
+          <a class="admin-side-link" href="index.html"><span aria-hidden="true">↗</span> <span data-i18n="admin.backToSite">Voltar ao site</span></a>
+          <button type="button" class="admin-side-link" id="logout-btn"><span aria-hidden="true">⏻</span> <span data-i18n="nav.logout">Sair</span></button>
+        </div>
+      </aside>
+
+      <div class="admin-main" id="admin-main">
+        <header class="admin-topbar">
+          <button type="button" class="nav-toggle nav-toggle-dark" id="admin-nav-toggle" aria-expanded="false" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+          <h1 id="page-title" class="admin-page-title">Painel</h1>
+          <div class="admin-user">
+            <span class="admin-avatar" aria-hidden="true">A</span>
+            <span id="admin-user-email">—</span>
+          </div>
+        </header>
+
+        <p class="demo-banner" id="demo-banner" hidden data-i18n="admin.demoMode">Modo demonstração — dados locais, sem ligação ao Supabase.</p>
+        <main id="content-area" class="admin-content" aria-live="polite"></main>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="utils.js"></script>
+  <script src="data.js"></script>
+  <script src="assets/vendor/supabase-2.120.1.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

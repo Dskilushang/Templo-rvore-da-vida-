@@ -1,0 +1,276 @@
+// site.js — logique de la page publique du Templo Árvore da Vida.
+(function () {
+  'use strict';
+
+  var cfg = window.APP_CONFIG || {};
+  var church = cfg.church || {};
+  var esc = Utils.escapeHtml;
+
+  /* ---------- Langue ---------- */
+  function initialLang() {
+    var saved = getSavedLang();
+    if (saved) return saved;
+    return cfg.defaultLanguage || 'pt';
+  }
+
+  function applyStaticTranslations() {
+    currentLang = currentLang || initialLang();
+    document.documentElement.lang = currentLang === 'fr' ? 'fr' : 'pt';
+    document.title = currentLang === 'fr'
+      ? 'Templo Árvore da Vida — Église kimbanguiste à Calemba 2, Luanda'
+      : 'Templo Árvore da Vida — Igreja Kimbanguista em Calemba 2, Luanda';
+
+    Utils.$$('[data-i18n]').forEach(function (el) {
+      var value = t(el.getAttribute('data-i18n'));
+      if (typeof value === 'string') el.textContent = value;
+    });
+
+    Utils.$$('.lang-btn').forEach(function (btn) {
+      var active = btn.dataset.lang === currentLang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    var meta = Utils.$('meta[name="description"]');
+    if (meta) meta.setAttribute('content', t('meta.description'));
+
+    renderContactInfo();
+    renderAbout();
+    renderGallery();
+  }
+
+  function refreshContent() {
+    applyStaticTranslations();
+    renderActivities();
+    renderAnnouncements();
+    renderDepartments();
+  }
+
+  /* ---------- Coordonnées ---------- */
+  function renderContactInfo() {
+    var address = church.address || 'Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola';
+    var heroAddress = Utils.$('#hero-address');
+    if (heroAddress) heroAddress.textContent = address;
+    var contactAddress = Utils.$('#contact-address');
+    if (contactAddress) contactAddress.textContent = address;
+
+    var phone = Utils.$('#contact-phone');
+    if (phone && church.phone) {
+      phone.textContent = church.phone;
+      phone.setAttribute('href', 'tel:' + church.phone.replace(/\s+/g, ''));
+    }
+    var mail = Utils.$('#contact-email-link');
+    if (mail && church.email) {
+      mail.textContent = church.email;
+      mail.setAttribute('href', 'mailto:' + church.email);
+    }
+  }
+
+  /* ---------- À propos ---------- */
+  function renderAbout() {
+    var identity = Utils.$('#identity-list');
+    if (identity) {
+      var rows = t('about.identity') || [];
+      identity.innerHTML = rows.map(function (row) {
+        return '<div class="identity-row"><dt>' + esc(row.label) + '</dt><dd>' + esc(row.value) + '</dd></div>';
+      }).join('');
+    }
+
+    var values = Utils.$('#values-grid');
+    if (values) {
+      var items = t('about.values') || [];
+      values.innerHTML = items.map(function (item, index) {
+        return '<article class="card value-card">' +
+          '<span class="value-index" aria-hidden="true">0' + (index + 1) + '</span>' +
+          '<h4>' + esc(item.title) + '</h4>' +
+          '<p>' + esc(item.text) + '</p>' +
+          '</article>';
+      }).join('');
+    }
+  }
+
+  /* ---------- Activités ---------- */
+  async function renderActivities() {
+    var mount = Utils.$('#activities-list');
+    if (!mount) return;
+    mount.innerHTML = '<p class="empty">' + esc(t('admin.loading')) + '</p>';
+
+    var res = await DataService.select('activites');
+    var rows = res.data || [];
+    if (!rows.length) {
+      mount.innerHTML = '<p class="empty">' + esc(t('activities.empty')) + '</p>';
+      return;
+    }
+    mount.innerHTML = rows.map(function (a) {
+      return '<article class="schedule-item">' +
+        '<span class="schedule-day">' + esc(Utils.dayLabel(a.jour)) + '</span>' +
+        '<span class="schedule-time">' + esc(Utils.safe(a.heure)) + '</span>' +
+        '<span class="schedule-title">' + esc(Utils.safe(a.titre)) + '</span>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* ---------- Annonces ---------- */
+  async function renderAnnouncements() {
+    var mount = Utils.$('#announcements-list');
+    if (!mount) return;
+    var res = await DataService.select('annonces', { orderBy: 'created_at', ascending: false });
+    var rows = res.data || [];
+    if (!rows.length) {
+      mount.innerHTML = '<p class="empty">' + esc(t('announcements.empty')) + '</p>';
+      return;
+    }
+    mount.innerHTML = rows.map(function (a) {
+      var date = Utils.formatDate(a.created_at, currentLang);
+      return '<article class="announcement card">' +
+        '<span class="announcement-dot" aria-hidden="true"></span>' +
+        '<div><h4>' + esc(Utils.safe(a.titre)) + '</h4>' +
+        (date ? '<time datetime="' + esc(a.created_at) + '">' + esc(date) + '</time>' : '') +
+        '</div></article>';
+    }).join('');
+  }
+
+  /* ---------- Départements ---------- */
+  async function renderDepartments() {
+    var mount = Utils.$('#departments-list');
+    if (!mount) return;
+    var res = await DataService.select('departements', { orderBy: 'nom' });
+    var rows = res.data || [];
+    if (!rows.length) {
+      mount.innerHTML = '<p class="empty">' + esc(t('departments.empty')) + '</p>';
+      return;
+    }
+    mount.innerHTML = rows.map(function (d) {
+      return '<span class="chip">' + esc(Utils.safe(d.nom)) + '</span>';
+    }).join('');
+  }
+
+  /* ---------- Galerie ---------- */
+  function renderGallery() {
+    var mount = Utils.$('#gallery-grid');
+    if (!mount) return;
+    var items = t('gallery.items') || [];
+    mount.innerHTML = items.map(function (item, i) {
+      return '<article class="gallery-card gallery-' + (i + 1) + '">' +
+        '<div class="gallery-art" aria-hidden="true"></div>' +
+        '<h4>' + esc(item.title) + '</h4>' +
+        '<p>' + esc(item.text) + '</p>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* ---------- Contact ---------- */
+  function bindContactForm() {
+    var form = Utils.$('#contactForm');
+    if (!form) return;
+    var messageEl = Utils.$('#form-message');
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // honeypot : si rempli, on ignore silencieusement
+      var honeypot = form.querySelector('[name="_gotcha"]');
+      if (honeypot && honeypot.value.trim() !== '') {
+        Utils.showMessage(messageEl, t('contact.success'), 'success');
+        form.reset();
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      var endpoint = (cfg.contactForm && cfg.contactForm.endpoint) || '';
+      if (!endpoint) {
+        Utils.showMessage(messageEl, t('contact.error'), 'error');
+        return;
+      }
+
+      var originalLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t('contact.sending');
+      }
+
+      fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error('server');
+          Utils.showMessage(messageEl, t('contact.success'), 'success');
+          form.reset();
+        })
+        .catch(function () {
+          Utils.showMessage(messageEl, t('contact.error'), 'error');
+        })
+        .then(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel || t('contact.send');
+          }
+        });
+    });
+  }
+
+  /* ---------- Navigation mobile ---------- */
+  function bindNav() {
+    var toggle = Utils.$('#nav-toggle');
+    var nav = Utils.$('#primary-nav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function bindLang() {
+    Utils.$$('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setLanguage(btn.dataset.lang);
+      });
+    });
+  }
+
+  function bindYear() {
+    var year = Utils.$('#footer-year');
+    if (year) year.textContent = String(new Date().getFullYear());
+  }
+
+  /* ---------- Init ---------- */
+  window.onLanguageChange = function () {
+    applyStaticTranslations();
+    renderActivities();
+    renderAnnouncements();
+    renderDepartments();
+  };
+  window.refreshContent = function () {
+    applyStaticTranslations();
+    renderActivities();
+    renderAnnouncements();
+    renderDepartments();
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    currentLang = initialLang();
+    applyStaticTranslations();
+    bindLang();
+    bindNav();
+    bindYear();
+    bindContactForm();
+    renderActivities();
+    renderAnnouncements();
+    renderDepartments();
+  });
+})();

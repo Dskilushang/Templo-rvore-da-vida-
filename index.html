@@ -1,37 +1,239 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
-  <title>Test Supabase</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Templo Árvore da Vida — Igreja Kimbanguista em Calemba 2, Luanda</title>
+  <meta name="description" content="Templo Árvore da Vida — Igreja Kimbanguista em Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda, Angola. Fé, partilha e crescimento espiritual.">
+  <meta name="theme-color" content="#123a2e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Templo Árvore da Vida">
+  <meta property="og:description" content="Igreja Kimbanguista em Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda, Angola.">
+  <meta property="og:locale" content="pt_AO">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <h1>🔍 Test Supabase</h1>
-  <button onclick="testSupabase()">Tester</button>
-  <pre id="result">Cliquez sur le bouton</pre>
+<body class="site-body">
+  <a class="skip-link" href="#main">Saltar para o conteúdo</a>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    // Configuration Supabase
-    const SUPABASE_URL = "https://fticplakkqyyyahnbqng.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_Ncg05nIR1EqosVpq_BHmAg_BeHA5avS";
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    
-    console.log('✅ Supabase configuré', supabase);
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Templo Árvore da Vida — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40" role="img" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#123a2e"/>
+            <path d="M24 9v30M24 20c-4-6-10-7-14-7 1 6 6 10 14 10M24 20c4-6 10-7 14-7-1 6-6 10-14 10M24 28c-3-4-8-5-11-5 1 4 5 7 11 7M24 28c3-4 8-5 11-5-1 4-5 7-11 7" stroke="#e3b448" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="brand.name">Templo</strong>
+          <em data-i18n="brand.highlight">Árvore</em>
+          <span data-i18n="brand.suffix">da Vida</span>
+        </span>
+      </a>
 
-    async function testSupabase() {
-      const result = document.getElementById('result');
-      result.textContent = '⏳ Chargement...';
-      
-      try {
-        const { data, error } = await supabase.from('membres').select('*');
-        if (error) throw error;
-        result.textContent = '✅ Données reçues : ' + JSON.stringify(data, null, 2);
-      } catch(e) {
-        result.textContent = '❌ Erreur : ' + e.message;
-        console.error(e);
-      }
-    }
-  </script>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#home" data-i18n="nav.home">Início</a></li>
+          <li><a href="#about" data-i18n="nav.about">Sobre nós</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Actividades</a></li>
+          <li><a href="#announcements" data-i18n="nav.announcements">Anúncios</a></li>
+          <li><a href="#departments" data-i18n="nav.departments">Departamentos</a></li>
+          <li><a href="#gallery" data-i18n="nav.gallery">Galeria</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contacto</a></li>
+        </ul>
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Idioma / Langue">
+            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          </div>
+          <a class="btn btn-outline btn-sm" href="admin.html" data-i18n="nav.admin">Área reservada</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="badge" data-i18n="hero.badge">Igreja Kimbanguista em Angola</span>
+          <h1 data-i18n="hero.title">Um lugar de fé, partilha e crescimento espiritual</h1>
+          <p class="lead" data-i18n="hero.subtitle"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#about" data-i18n="hero.ctaPrimary">Descobrir a igreja</a>
+            <a class="btn btn-ghost" href="#activities" data-i18n="hero.ctaSecondary">Ver actividades</a>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt data-i18n="hero.locationLabel">Onde estamos</dt>
+              <dd id="hero-address">Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="hero-card-tree">
+            <svg viewBox="0 0 200 220" width="180" height="198" role="presentation">
+              <circle cx="100" cy="100" r="92" fill="rgba(227,180,72,0.14)"/>
+              <path d="M100 40v130M100 90c-18-26-44-30-62-30 4 26 26 44 62 44M100 90c18-26 44-30 62-30-4 26-26 44-62 44M100 130c-14-20-34-24-48-24 4 20 22 34 48 34M100 130c14-20 34-24 48-24-4 20-22 34-48 34" stroke="#e3b448" stroke-width="5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <p class="hero-card-quote">« Árvore da Vida »</p>
+          <p class="hero-card-sub">Calemba 2 · Kilamba Kiaxi · Luanda</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head">
+          <h2 data-i18n="about.title">Sobre nós</h2>
+          <p class="section-lead" data-i18n="about.lead"></p>
+        </header>
+
+        <div class="grid grid-2">
+          <article class="card card-soft">
+            <h3 data-i18n="about.historyTitle">A nossa história</h3>
+            <p data-i18n="about.history"></p>
+          </article>
+          <article class="card card-soft">
+            <h3 data-i18n="about.identityTitle">A nossa identidade</h3>
+            <dl class="identity-list" id="identity-list"></dl>
+          </article>
+        </div>
+
+        <h3 class="subhead" data-i18n="about.valuesTitle">Os nossos valores</h3>
+        <div class="grid grid-3" id="values-grid"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section class="section section-alt" id="activities">
+      <div class="container">
+        <header class="section-head">
+          <h2 data-i18n="activities.title">Actividades e horários</h2>
+          <p class="section-lead" data-i18n="activities.subtitle"></p>
+        </header>
+        <div class="schedule" id="activities-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="section" id="announcements">
+      <div class="container">
+        <header class="section-head">
+          <h2 data-i18n="announcements.title">Anúncios</h2>
+          <p class="section-lead" data-i18n="announcements.subtitle"></p>
+        </header>
+        <div class="announcements-list" id="announcements-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section class="section section-alt" id="departments">
+      <div class="container">
+        <header class="section-head">
+          <h2 data-i18n="departments.title">Departamentos</h2>
+          <p class="section-lead" data-i18n="departments.subtitle"></p>
+        </header>
+        <div class="chips" id="departments-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <header class="section-head">
+          <h2 data-i18n="gallery.title">Galeria</h2>
+          <p class="section-lead" data-i18n="gallery.subtitle"></p>
+        </header>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <header class="section-head">
+          <h2 data-i18n="contact.title">Contacto</h2>
+          <p class="section-lead" data-i18n="contact.subtitle"></p>
+        </header>
+
+        <div class="contact-grid">
+          <form class="contact-form card" id="contactForm" novalidate>
+            <div class="field">
+              <label for="contact-name" data-i18n="contact.nom">O seu nome</label>
+              <input id="contact-name" name="nom" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="contact-email" data-i18n="contact.email">O seu email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="contact-message" data-i18n="contact.message">A sua mensagem</label>
+              <textarea id="contact-message" name="message" rows="5" required></textarea>
+            </div>
+            <!-- honeypot anti-spam -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="contact-website">Website</label>
+              <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="contact.send">Enviar mensagem</button>
+            <p class="form-message" id="form-message" hidden></p>
+          </form>
+
+          <aside class="contact-card card card-soft">
+            <h3 data-i18n="contact.title">Contacto</h3>
+            <ul class="contact-info">
+              <li>
+                <span class="ci-label" data-i18n="contact.address">Endereço</span>
+                <span class="ci-value" id="contact-address">Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola</span>
+              </li>
+              <li>
+                <span class="ci-label" data-i18n="contact.phone">Telefone</span>
+                <a class="ci-value" id="contact-phone" href="tel:+244999999999">+244 999 999 999</a>
+              </li>
+              <li>
+                <span class="ci-label" data-i18n="contact.emailLabel">Email</span>
+                <a class="ci-value" id="contact-email-link" href="mailto:contacto@temploarvoredavida.ao">contacto@temploarvoredavida.ao</a>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Templo <em>Árvore</em> da Vida</p>
+        <p class="footer-tagline" data-i18n="brand.tagline">Igreja Kimbanguista · Calemba 2, Luanda</p>
+      </div>
+      <div class="footer-meta">
+        <p><span id="footer-year">2026</span> · Templo Árvore da Vida · <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+        <p><a href="admin.html" data-i18n="nav.admin">Área reservada</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="utils.js"></script>
+  <script src="data.js"></script>
+  <script src="assets/vendor/supabase-2.120.1.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

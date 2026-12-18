@@ -1,0 +1,62 @@
+# Audit & refonte — Templo Árvore da Vida
+
+**Date :** 18/12/2026 · **Branche :** `arena/f25b8cae-templo-rvore-da-vida`
+
+## 1. Vision du projet
+
+Site officiel de la communauté **Igreja Kimbanguista — Templo Árvore da Vida**, située à
+**Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda (Angola)**, sous la direction spirituelle du
+**Papa Simon Kimbangu Kiangani**.
+
+Deux volets, bilingues **portugais (principal) / français (secondaire)** :
+
+1. **Vitrine publique** — identité, histoire, valeurs, horaires des cultes, annonces,
+   départements, galerie, contact.
+2. **Espace d'administration protégé** — membres, rapports, annonces et statistiques via
+   Supabase, avec authentification Supabase Auth.
+
+## 2. Corrections apportées lors de la refonte
+
+### Identité et contenus
+- Nom corrigé : **« Templo Árvore da Vida »** (et non « Templo-rvore-da-vida- »).
+- Adresse réelle : **Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola**.
+- Suppression des mentions erronées (« Angola, Bolingo » : slogan kimbanguiste *Bolingo, Mibéko, Misala* — amour, commandements, œuvres — et non un lieu ; ajout du slogan dans les valeurs).
+- Nom du leader corrigé : **Papa Simon Kimbangu Kiangani**.
+- Contenus réécrits en portugais naturel (langue du public) et traduits en français.
+- SEO : `<title>`, meta description, Open Graph, `lang` dynamique, favicon SVG.
+- Bandeaux et messages d'état bilingues.
+
+### Architecture
+- Ancien `index.html` = page de test Supabase publique → remplacé par la vraie vitrine.
+- `login.html` → fusionné dans `admin.html` (vue connexion + tableau de bord).
+- Anciens `scripts.js` / `translations.js` orphelins → remplacés par :
+  `config.js`, `i18n.js`, `utils.js`, `data.js` (repli), `supabase-client.js`,
+  `site.js`, `admin.js`.
+- `style.css` : refonte complète (palette vert/or/ivoire, Fraunces + Inter, responsive,
+  accessibilité, reduced-motion) ; `login.html` ne pointe plus vers `Style.css` (404).
+- SDK Supabase **embarqué** (`assets/vendor/supabase-2.120.1.js`), version épinglée.
+
+### Sécurité
+- Mot de passe `admin123` en dur supprimé → **Supabase Auth** (email + mot de passe).
+- Session vérifiée à l'entrée de l'admin (plus de simple `sessionStorage.isLoggedIn`).
+- **Échappement HTML systématique** (`Utils.escapeHtml`) de toutes les données dynamiques.
+- Migration SQL **`supabase/migrations/001_init.sql`** : schéma + **RLS** (membres et rapports
+  réservés aux authentifiés, annonces filtrées sur `publie = true`).
+- Honeypot anti-spam sur le contact, endpoint Formspree configurable.
+- Mode démonstration local clairement signalé quand Supabase est absent.
+
+### Qualité / DX
+- `package.json` avec `npm run dev`, `npm test`, `npm run check`.
+- 11 tests (`node --test`) : i18n, échappement, identité, adresse, liens locaux, ordre des
+  scripts, absence de mot de passe en dur.
+- `.gitignore`, `.env.example`, `README.md` complet (vision, stack, structure, config,
+  schéma DB, déploiement).
+- Galerie et illustrations 100 % CSS/SVG (aucune dépendance externe de police ou d'icônes).
+
+## 3. Reste à faire
+
+- Remplacer le téléphone et l'email provisoires dans `config.js` par les valeurs officielles.
+- Exécuter `001_init.sql` dans Supabase et créer un compte admin (Authentication → Users).
+- Ajouter une vraie galerie photos (Supabase Storage) et les formulaires CRUD admin.
+- Ajouter des tests E2E (Playwright) et une CI GitHub Actions.
+- Choisir une licence.
