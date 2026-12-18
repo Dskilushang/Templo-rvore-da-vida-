@@ -19,8 +19,8 @@ function loadScripts(files) {
 }
 
 const ctx = loadScripts(['i18n.js', 'utils.js']);
-const exports_ = vm.runInContext('({ translations, SUPPORTED_LANGS, t, setLanguage, Utils })', ctx);
-const { translations, SUPPORTED_LANGS, t, setLanguage, Utils } = exports_;
+const exports_ = vm.runInContext('({ translations, SUPPORTED_LANGS, t, setLanguage, Utils, resolveInitialLang })', ctx);
+const { translations, SUPPORTED_LANGS, t, setLanguage, Utils, resolveInitialLang } = exports_;
 
 const CORE_KEYS = [
   'nav.home', 'nav.donations', 'about.title', 'about.lead', 'about.values',
@@ -87,4 +87,22 @@ test('dayLabel traduit les jours dans toutes les langues', () => {
   assert.equal(Utils.dayLabel('WED', 'kg'), 'Kia tatu');
   assert.equal(Utils.dayLabel('SUN', 'ln'), 'Eyenga');
   assert.equal(Utils.dayLabel('???', 'pt'), '???');
+});
+
+
+test('resolveInitialLang : portugais par défaut, choix explicite respecté', () => {
+  const allowed = ['pt', 'fr', 'kg', 'ln'];
+  // première visite -> portugais
+  assert.equal(resolveInitialLang('', null, allowed, 'pt'), 'pt');
+  // ?lang=fr dans l'URL -> français
+  assert.equal(resolveInitialLang('?lang=fr', null, allowed, 'pt'), 'fr');
+  // préférence enregistrée -> respectée
+  assert.equal(resolveInitialLang('', 'kg', allowed, 'pt'), 'kg');
+  // URL prioritaire sur la préférence
+  assert.equal(resolveInitialLang('?lang=ln', 'fr', allowed, 'pt'), 'ln');
+  // langue non supportée -> repli portugais
+  assert.equal(resolveInitialLang('?lang=en', null, allowed, 'pt'), 'pt');
+  assert.equal(resolveInitialLang('', 'es', allowed, 'pt'), 'pt');
+  // langue désactivée dans la config -> ignorée
+  assert.equal(resolveInitialLang('?lang=kg', null, ['pt', 'fr'], 'pt'), 'pt');
 });

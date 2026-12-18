@@ -110,7 +110,7 @@ test('les pages chargent les scripts dans le bon ordre', () => {
 test('les pages définissent lang + meta description', () => {
   for (const page of ['index.html', 'admin.html']) {
     const html = read(page);
-    assert.match(html, /<html lang="pt">/);
+    assert.match(html, /<html lang="pt" data-lang="pt">/);
     assert.match(html, /name="description"/);
   }
 });
@@ -128,6 +128,17 @@ test('le nom du leader est bien « Papa Simão Kimbangu Kiangani » (jamais « P
     assert.doesNotMatch(content, /\bPape\s/, `${file} ne doit pas utiliser « Pape »`);
   }
   assert.match(read('config.js'), /Papa Simão Kimbangu Kiangani/);
+});
+
+test('le site démarre en portugais et propose un choix de langue explicite', () => {
+  const html = read('index.html');
+  assert.match(html, /id="lang-picker"/);
+  assert.match(html, /data-pick="pt"/);
+  assert.match(html, /data-pick="fr"/);
+  assert.match(html, /data-pick="kg"/);
+  assert.match(html, /data-pick="ln"/);
+  assert.match(read('config.js'), /defaultLanguage: 'pt'/);
+  assert.match(read('i18n.js'), /function resolveInitialLang/);
 });
 
 test('« Bolingo » n\'est jamais présenté comme un lieu : c\'est le slogan kimbanguiste', () => {

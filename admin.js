@@ -30,12 +30,9 @@
 
   /* ---------- Langue ---------- */
   function initialLang() {
-    var saved = getSavedLang();
-    if (saved) return saved;
-    var def = cfg.defaultLanguage || 'pt';
-    var langs = (cfg.church && cfg.church.languages) || [];
-    if (langs.length && langs.indexOf(def) === -1) return langs[0];
-    return def;
+    var allowed = (cfg.church && cfg.church.languages) || null;
+    var search = (typeof window !== 'undefined' && window.location) ? window.location.search : '';
+    return resolveInitialLang(search, getSavedLang(), allowed, cfg.defaultLanguage || 'pt');
   }
 
   function applyTranslations() {

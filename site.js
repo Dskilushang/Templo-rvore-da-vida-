@@ -8,17 +8,15 @@
 
   /* ---------- Langue ---------- */
   function initialLang() {
-    var saved = getSavedLang();
-    if (saved) return saved;
-    var def = cfg.defaultLanguage || 'pt';
-    var langs = (church && church.languages) || [];
-    if (langs.length && langs.indexOf(def) === -1) return langs[0];
-    return def;
+    var allowed = (cfg.church && cfg.church.languages) || null;
+    var search = (typeof window !== 'undefined' && window.location) ? window.location.search : '';
+    return resolveInitialLang(search, getSavedLang(), allowed, cfg.defaultLanguage || 'pt');
   }
 
   function applyStaticTranslations() {
     currentLang = currentLang || initialLang();
     document.documentElement.lang = currentLang;
+    document.documentElement.setAttribute('data-lang', currentLang);
     document.title = t('meta.description').split(' — ')[0] + ' — ' +
       (currentLang === 'pt' ? 'Igreja Kimbanguista em Calemba 2, Luanda'
         : currentLang === 'fr' ? 'Église kimbanguiste à Calemba 2, Luanda'
@@ -42,6 +40,57 @@
     renderAbout();
     renderGallery();
     renderDonations();
+    renderLangPicker();
+  }
+
+  /* ---------- Bandeau de choix de langue (première visite) ---------- */
+  function hasChosenLanguage() {
+    if (getSavedLang()) return true;
+    try {
+      var search = (window.location && window.location.search) || '';
+      var match = /[?&]lang=([^&]+)/i.exec(search);
+      if (!match) return false;
+      var lang = decodeURIComponent(match[1]).toLowerCase();
+      var allowed = (cfg.church && cfg.church.languages) || SUPPORTED_LANGS;
+      return allowed.indexOf(lang) !== -1 && !!translations[lang];
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function renderLangPicker() {
+    var picker = Utils.$('#lang-picker');
+    if (!picker) return;
+    var title = Utils.$('#lang-picker-title');
+    var sub = Utils.$('#lang-picker-sub');
+    var dismiss = Utils.$('#lang-picker-dismiss');
+    if (title) title.textContent = t('picker.title');
+    if (sub) sub.textContent = t('picker.subtitle');
+    if (dismiss) {
+      dismiss.setAttribute('title', t('picker.confirm'));
+      dismiss.setAttribute('aria-label', t('picker.confirm'));
+    }
+    picker.hidden = hasChosenLanguage();
+    Utils.$$('.lang-pill', picker).forEach(function (pill) {
+      pill.classList.toggle('active', pill.dataset.pick === currentLang);
+    });
+  }
+
+  function bindLangPicker() {
+    var picker = Utils.$('#lang-picker');
+    if (!picker) return;
+    Utils.$$('.lang-pill', picker).forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        setLanguage(pill.dataset.pick);
+      });
+    });
+    var dismiss = Utils.$('#lang-picker-dismiss');
+    if (dismiss) {
+      dismiss.addEventListener('click', function () {
+        // Le visiteur confirme le portugais par défaut : on enregistre son choix.
+        setLanguage('pt');
+      });
+    }
   }
 
   function refreshContent() {
@@ -298,6 +347,7 @@
     currentLang = initialLang();
     applyStaticTranslations();
     bindLang();
+    bindLangPicker();
     bindNav();
     bindYear();
     bindContactForm();

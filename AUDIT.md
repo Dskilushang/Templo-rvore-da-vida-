@@ -29,7 +29,8 @@ Quatre axes :
 - Nom du leader : **Papa Simão Kimbangu Kiangani** (orthographe du cartaz officiel).
 - Nom et sigle officiels : **Templo Árvore da Vida — 4ª Geração (T.A.V.)**.
 - Slogan kimbanguiste **Bolingo · Mibéko · Misala** intégré aux valeurs (jamais comme lieu).
-- Langues : **PT par défaut + FR / Kikongo / Lingala** en option.
+- Langues : **PT par défaut + FR / Kikongo / Lingala** en option, avec bandeau de choix à la
+  première visite (choix mémorisé, lien `?lang=xx`, portugais confirmé par défaut).
 - Section **Dons** ajoutée, moyens de paiement à renseigner manuellement plus tard.
 - **Logo officiel** (Apocalipse 22:14), **cartaz officiel** (programme + contacts) et
   coordonnées réelles intégrés.
@@ -73,7 +74,8 @@ Quatre axes :
 - Faire valider les traductions kikongo et lingala par la communauté.
 - Renseigner les moyens de dons (IBAN, Multicaixa…) dans `config.js` → `donations.methods`.
 - Le projet Supabase `templo-arvore-da-vida` est **en pause (INACTIVE)** : le restaurer
-  depuis le tableau de bord Supabase, puis exécuter `001_init.sql` et créer un compte admin.
+  depuis le tableau de bord Supabase (l'outil connecté reçoit un refus 403 sur ce projet),
+  puis exécuter `001_init.sql` et créer un compte admin.
 - Ajouter une vraie galerie photos (Supabase Storage).
 - Ajouter des tests E2E (Playwright) et une CI GitHub Actions.
 - Choisir une licence.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,6 +20,23 @@
 </head>
 <body class="site-body">
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+
+  <!-- Bandeau de choix de langue (affiché uniquement si le visiteur n'a pas encore choisi) -->
+  <div class="lang-picker" id="lang-picker" role="region" aria-label="Idioma / Langue">
+    <div class="container lang-picker-inner">
+      <div class="lang-picker-text">
+        <p class="lang-picker-title" id="lang-picker-title">Escolha a sua língua</p>
+        <p class="lang-picker-sub" id="lang-picker-sub">O site está em português por defeito. Escolha a língua que prefere para continuar.</p>
+      </div>
+      <div class="lang-picker-actions">
+        <button type="button" class="lang-pill" data-pick="pt">Português</button>
+        <button type="button" class="lang-pill" data-pick="fr">Français</button>
+        <button type="button" class="lang-pill" data-pick="kg">Kikongo</button>
+        <button type="button" class="lang-pill" data-pick="ln">Lingala</button>
+        <button type="button" class="lang-picker-close" id="lang-picker-dismiss" title="Continuar em português" aria-label="Continuar em português">✕</button>
+      </div>
+    </div>
+  </div>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">

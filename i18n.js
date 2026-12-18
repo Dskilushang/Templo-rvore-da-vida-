@@ -35,6 +35,12 @@ const translations = {
       memberArea: 'Área do membro'
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    picker: {
+      title: 'Escolha a sua língua',
+      subtitle: 'O site está em português por defeito. Escolha a língua que prefere para continuar.',
+      confirm: 'Continuar em português',
+      change: 'Mudar de língua'
+    },
     hero: {
       badge: 'Igreja Kimbanguista em Angola',
       title: 'Um lugar de fé, partilha e crescimento espiritual',
@@ -192,6 +198,12 @@ const translations = {
       memberArea: 'Espace membre'
     },
     langNames: { pt: 'Portugais', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    picker: {
+      title: 'Choisissez votre langue',
+      subtitle: 'Le site est en portugais par défaut. Choisissez la langue que vous préférez pour continuer.',
+      confirm: 'Continuer en portugais',
+      change: 'Changer de langue'
+    },
     hero: {
       badge: 'Église kimbanguiste en Angola',
       title: 'Un lieu de foi, de partage et de croissance spirituelle',
@@ -352,6 +364,12 @@ const translations = {
       memberArea: 'Kizandu kia bantu'
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    picker: {
+      title: 'Songa ndínga aku',
+      subtitle: 'Site kele na português. Songa ndínga oyo nge zolaka.',
+      confirm: 'Kumina na português',
+      change: 'Soa ndínga'
+    },
     hero: {
       badge: 'Nzo ya Nzambi Kimbanguiste — Angola',
       title: 'Kisika kia lukwikilu, kia kukabana mpi kia kulunda moyo',
@@ -512,6 +530,12 @@ const translations = {
       memberArea: 'Esika ya bato'
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    picker: {
+      title: 'Pona monoko na yo',
+      subtitle: 'Site ezali na portugais. Pona monoko oyo olingi.',
+      confirm: 'Kokoba na portugais',
+      change: 'Babola monoko'
+    },
     hero: {
       badge: 'Ndako ya Nzambi Kimbanguiste — Angola',
       title: 'Esika ya bondimi, ya kokabola mpe ya kokola na molimo',
@@ -652,6 +676,37 @@ function getSavedLang() {
   }
 }
 
+/**
+ * Détermine la langue de départ :
+ *   1. paramètre d'URL `?lang=fr` (lien partageable) ;
+ *   2. préférence enregistrée par le visiteur (localStorage) ;
+ *   3. portugais par défaut — le visiteur doit CHOISIR activement une autre langue.
+ * Les langues autorisées sont configurées dans config.js (church.languages).
+ */
+function resolveInitialLang(search, saved, allowed, defaultLang) {
+  var supported = Array.isArray(allowed) && allowed.length
+    ? allowed.filter(function (l) { return !!translations[l]; })
+    : SUPPORTED_LANGS.slice();
+  var fallback = supported.indexOf(defaultLang) !== -1 ? defaultLang : (supported[0] || 'pt');
+
+  var fromUrl = null;
+  if (search) {
+    try {
+      var query = String(search).replace(/^\?/, '').split('&');
+      for (var i = 0; i < query.length; i++) {
+        var pair = query[i].split('=');
+        if (decodeURIComponent(pair[0] || '') === 'lang' && pair[1]) {
+          fromUrl = decodeURIComponent(pair[1]).toLowerCase();
+          break;
+        }
+      }
+    } catch (e) { fromUrl = null; }
+  }
+  if (fromUrl && supported.indexOf(fromUrl) !== -1) return fromUrl;
+  if (saved && supported.indexOf(saved) !== -1) return saved;
+  return fallback;
+}
+
 function setLanguage(lang, options) {
   if (!translations[lang]) return;
   currentLang = lang;
@@ -682,5 +737,5 @@ function t(key) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { translations, SUPPORTED_LANGS, t, setLanguage, getSavedLang };
+  module.exports = { translations, SUPPORTED_LANGS, t, setLanguage, getSavedLang, resolveInitialLang };
 }

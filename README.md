@@ -29,11 +29,18 @@ un outil de gestion simple au service de la vie de l'église :
    seront renseignés manuellement dans `config.js` après la finalisation du site).
 4. **Médias** — galerie évolutive (emplacements illustrés, prêts pour Supabase Storage).
 
-**Langues :** le **portugais** est la langue par défaut ; le **français**, le **kikongo** et le
-**lingala** sont proposés en option aux visiteurs et aux membres (sélecteur PT / FR / KG / LN).
-Les traductions kikongo et lingala sont des premières versions à valider par la communauté.
+**Langues :** le **portugais** est la langue de référence du site (web, APK, etc.). À la première
+visite, un bandeau invite le visiteur à **choisir sa langue** (PT par défaut, FR, Kikongo, Lingala) ;
+son choix est mémorisé, et un lien `?lang=fr` (ou `kg`, `ln`) permet de partager une version
+précise. Les traductions kikongo et lingala sont des premières versions à valider par la communauté.
+Pendant la construction du site, la version française sert de langue de travail.
 
 ---
+
+## Langue de travail
+
+Le site est construit en **français** (langue de travail de l'équipe), mais **livré en portugais
+par défaut**. Les autres langues sont des options activées par le visiteur (voir « Langues »).
 
 ## Stack technique
 
